@@ -5,6 +5,10 @@
     <ProjectReference Include="..\SmartPlan.Entities\SmartPlan.Entities.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="DevExpress.Win.Navigation" Version="26.1.7" />
+  </ItemGroup>
+
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net9.0-windows</TargetFramework>
