@@ -1,11 +1,70 @@
+using DevExpress.XtraBars;
 using DevExpress.XtraBars.Ribbon;
+using DevExpress.XtraEditors;
+using SmartPlan.UI.Gorevler;
 
 namespace SmartPlan.UI;
 
 public partial class MainForm : RibbonForm
 {
+    private readonly GorevlerControl _gorevler = new() { Dock = DockStyle.Fill };
+
+    private readonly LabelControl _hazirlaniyor = new()
+    {
+        Dock = DockStyle.Fill,
+        Text = "Bu bölüm henüz hazırlanıyor.",
+        AutoSizeMode = LabelAutoSizeMode.None,
+        Appearance = { TextOptions = { HAlignment = DevExpress.Utils.HorzAlignment.Center, VAlignment = DevExpress.Utils.VertAlignment.Center } },
+    };
+
+    private readonly Dictionary<RibbonPage, Control> _sayfaIcerikleri;
+
     public MainForm()
     {
         InitializeComponent();
+
+        // Sayfa içerikleri kodda oluşturulur; böylece tasarımcı açılırken veritabanına bağlanılmaz.
+        _sayfaIcerikleri = new Dictionary<RibbonPage, Control>
+        {
+            [ribbonPageGorevler] = _gorevler,
+        };
     }
+
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+
+        SeciliSayfayiGoster();
+        _gorevler.Yenile();
+    }
+
+    protected override void OnFormClosed(FormClosedEventArgs e)
+    {
+        _gorevler.Dispose();
+        _hazirlaniyor.Dispose();
+        base.OnFormClosed(e);
+    }
+
+    private void SeciliSayfayiGoster()
+    {
+        var icerik = _sayfaIcerikleri.GetValueOrDefault(ribbonControl.SelectedPage) ?? _hazirlaniyor;
+
+        if (panelIcerik.Controls.Count == 1 && panelIcerik.Controls[0] == icerik)
+            return;
+
+        panelIcerik.Controls.Clear();
+        panelIcerik.Controls.Add(icerik);
+    }
+
+    private void ribbonControl_SelectedPageChanged(object sender, EventArgs e) => SeciliSayfayiGoster();
+
+    private void btnGorevYeni_ItemClick(object sender, ItemClickEventArgs e) => _gorevler.Yeni();
+
+    private void btnGorevDuzenle_ItemClick(object sender, ItemClickEventArgs e) => _gorevler.Duzenle();
+
+    private void btnGorevSil_ItemClick(object sender, ItemClickEventArgs e) => _gorevler.Sil();
+
+    private void btnGorevTamamla_ItemClick(object sender, ItemClickEventArgs e) => _gorevler.Tamamla();
+
+    private void btnGorevYenile_ItemClick(object sender, ItemClickEventArgs e) => _gorevler.Yenile();
 }
