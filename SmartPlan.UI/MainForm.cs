@@ -3,6 +3,7 @@ using DevExpress.XtraBars.Ribbon;
 using DevExpress.XtraEditors;
 using SmartPlan.UI.Aliskanliklar;
 using SmartPlan.UI.Gorevler;
+using SmartPlan.UI.Plan;
 
 namespace SmartPlan.UI;
 
@@ -11,6 +12,8 @@ public partial class MainForm : RibbonForm
     private readonly GorevlerControl _gorevler = new() { Dock = DockStyle.Fill };
 
     private readonly AliskanliklarControl _aliskanliklar = new() { Dock = DockStyle.Fill };
+
+    private readonly PlanControl _plan = new() { Dock = DockStyle.Fill };
 
     private readonly LabelControl _hazirlaniyor = new()
     {
@@ -31,6 +34,7 @@ public partial class MainForm : RibbonForm
         {
             [ribbonPageGorevler] = _gorevler,
             [ribbonPageAliskanliklar] = _aliskanliklar,
+            [ribbonPagePlan] = _plan,
         };
     }
 
@@ -41,12 +45,14 @@ public partial class MainForm : RibbonForm
         SeciliSayfayiGoster();
         _gorevler.Yenile();
         _aliskanliklar.Yenile();
+        _plan.Yenile();
     }
 
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
         _gorevler.Dispose();
         _aliskanliklar.Dispose();
+        _plan.Dispose();
         _hazirlaniyor.Dispose();
         base.OnFormClosed(e);
     }
@@ -69,6 +75,10 @@ public partial class MainForm : RibbonForm
         // "Bugün" ve seri gün değişince değişir; sayfaya her dönüşte güncel hali gösterilir.
         if (ribbonControl.SelectedPage == ribbonPageAliskanliklar)
             _aliskanliklar.Yenile();
+
+        // Görev başlıkları ya da silinen görevler takvimdeki bağlantıları etkileyebilir.
+        if (ribbonControl.SelectedPage == ribbonPagePlan)
+            _plan.Yenile();
     }
 
     private void btnGorevYeni_ItemClick(object sender, ItemClickEventArgs e) => _gorevler.Yeni();
@@ -92,4 +102,20 @@ public partial class MainForm : RibbonForm
     private void btnAliskanlikIsaretiKaldir_ItemClick(object sender, ItemClickEventArgs e) => _aliskanliklar.IsaretiKaldir();
 
     private void btnAliskanlikYenile_ItemClick(object sender, ItemClickEventArgs e) => _aliskanliklar.Yenile();
+
+    private void btnPlanYeni_ItemClick(object sender, ItemClickEventArgs e) => _plan.Yeni();
+
+    private void btnPlanDuzenle_ItemClick(object sender, ItemClickEventArgs e) => _plan.Duzenle();
+
+    private void btnPlanSil_ItemClick(object sender, ItemClickEventArgs e) => _plan.Sil();
+
+    private void btnPlanBugun_ItemClick(object sender, ItemClickEventArgs e) => _plan.Bugun();
+
+    private void btnPlanGun_ItemClick(object sender, ItemClickEventArgs e) => _plan.GunGorunumu();
+
+    private void btnPlanHafta_ItemClick(object sender, ItemClickEventArgs e) => _plan.HaftaGorunumu();
+
+    private void btnPlanAy_ItemClick(object sender, ItemClickEventArgs e) => _plan.AyGorunumu();
+
+    private void btnPlanYenile_ItemClick(object sender, ItemClickEventArgs e) => _plan.Yenile();
 }
