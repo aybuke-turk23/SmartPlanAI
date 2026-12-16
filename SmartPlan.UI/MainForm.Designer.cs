@@ -34,11 +34,18 @@ partial class MainForm
         btnGorevSil = new DevExpress.XtraBars.BarButtonItem();
         btnGorevTamamla = new DevExpress.XtraBars.BarButtonItem();
         btnGorevYenile = new DevExpress.XtraBars.BarButtonItem();
+        btnAliskanlikYeni = new DevExpress.XtraBars.BarButtonItem();
+        btnAliskanlikDuzenle = new DevExpress.XtraBars.BarButtonItem();
+        btnAliskanlikSil = new DevExpress.XtraBars.BarButtonItem();
+        btnAliskanlikIsaretle = new DevExpress.XtraBars.BarButtonItem();
+        btnAliskanlikIsaretiKaldir = new DevExpress.XtraBars.BarButtonItem();
+        btnAliskanlikYenile = new DevExpress.XtraBars.BarButtonItem();
         ribbonPageGorevler = new DevExpress.XtraBars.Ribbon.RibbonPage();
         ribbonPageGroupGorevler = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
         ribbonPageGroupGorevGorunum = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
         ribbonPageAliskanliklar = new DevExpress.XtraBars.Ribbon.RibbonPage();
         ribbonPageGroupAliskanliklar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+        ribbonPageGroupAliskanlikGorunum = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
         ribbonPagePlan = new DevExpress.XtraBars.Ribbon.RibbonPage();
         ribbonPageGroupPlan = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
         ribbonPageRapor = new DevExpress.XtraBars.Ribbon.RibbonPage();
@@ -51,9 +58,9 @@ partial class MainForm
         // ribbonControl
         //
         ribbonControl.ExpandCollapseItem.Id = 0;
-        ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, btnGorevYeni, btnGorevDuzenle, btnGorevSil, btnGorevTamamla, btnGorevYenile });
+        ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, btnGorevYeni, btnGorevDuzenle, btnGorevSil, btnGorevTamamla, btnGorevYenile, btnAliskanlikYeni, btnAliskanlikDuzenle, btnAliskanlikSil, btnAliskanlikIsaretle, btnAliskanlikIsaretiKaldir, btnAliskanlikYenile });
         ribbonControl.Location = new Point(0, 0);
-        ribbonControl.MaxItemId = 6;
+        ribbonControl.MaxItemId = 12;
         ribbonControl.Name = "ribbonControl";
         ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPageGorevler, ribbonPageAliskanliklar, ribbonPagePlan, ribbonPageRapor });
         ribbonControl.Size = new Size(1000, 158);
@@ -99,6 +106,54 @@ partial class MainForm
         btnGorevYenile.Name = "btnGorevYenile";
         btnGorevYenile.ItemClick += btnGorevYenile_ItemClick;
         //
+        // btnAliskanlikYeni
+        //
+        btnAliskanlikYeni.Caption = "Yeni Alışkanlık";
+        btnAliskanlikYeni.Id = 6;
+        btnAliskanlikYeni.ImageOptions.ImageUri.Uri = "Add";
+        btnAliskanlikYeni.Name = "btnAliskanlikYeni";
+        btnAliskanlikYeni.ItemClick += btnAliskanlikYeni_ItemClick;
+        //
+        // btnAliskanlikDuzenle
+        //
+        btnAliskanlikDuzenle.Caption = "Düzenle";
+        btnAliskanlikDuzenle.Id = 7;
+        btnAliskanlikDuzenle.ImageOptions.ImageUri.Uri = "Edit";
+        btnAliskanlikDuzenle.Name = "btnAliskanlikDuzenle";
+        btnAliskanlikDuzenle.ItemClick += btnAliskanlikDuzenle_ItemClick;
+        //
+        // btnAliskanlikSil
+        //
+        btnAliskanlikSil.Caption = "Sil";
+        btnAliskanlikSil.Id = 8;
+        btnAliskanlikSil.ImageOptions.ImageUri.Uri = "Delete";
+        btnAliskanlikSil.Name = "btnAliskanlikSil";
+        btnAliskanlikSil.ItemClick += btnAliskanlikSil_ItemClick;
+        //
+        // btnAliskanlikIsaretle
+        //
+        btnAliskanlikIsaretle.Caption = "Bugün Yapıldı";
+        btnAliskanlikIsaretle.Id = 9;
+        btnAliskanlikIsaretle.ImageOptions.ImageUri.Uri = "Apply";
+        btnAliskanlikIsaretle.Name = "btnAliskanlikIsaretle";
+        btnAliskanlikIsaretle.ItemClick += btnAliskanlikIsaretle_ItemClick;
+        //
+        // btnAliskanlikIsaretiKaldir
+        //
+        btnAliskanlikIsaretiKaldir.Caption = "İşareti Kaldır";
+        btnAliskanlikIsaretiKaldir.Id = 10;
+        btnAliskanlikIsaretiKaldir.ImageOptions.ImageUri.Uri = "Undo";
+        btnAliskanlikIsaretiKaldir.Name = "btnAliskanlikIsaretiKaldir";
+        btnAliskanlikIsaretiKaldir.ItemClick += btnAliskanlikIsaretiKaldir_ItemClick;
+        //
+        // btnAliskanlikYenile
+        //
+        btnAliskanlikYenile.Caption = "Yenile";
+        btnAliskanlikYenile.Id = 11;
+        btnAliskanlikYenile.ImageOptions.ImageUri.Uri = "Refresh";
+        btnAliskanlikYenile.Name = "btnAliskanlikYenile";
+        btnAliskanlikYenile.ItemClick += btnAliskanlikYenile_ItemClick;
+        //
         // ribbonPageGorevler
         //
         ribbonPageGorevler.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroupGorevler, ribbonPageGroupGorevGorunum });
@@ -122,14 +177,25 @@ partial class MainForm
         //
         // ribbonPageAliskanliklar
         //
-        ribbonPageAliskanliklar.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroupAliskanliklar });
+        ribbonPageAliskanliklar.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroupAliskanliklar, ribbonPageGroupAliskanlikGorunum });
         ribbonPageAliskanliklar.Name = "ribbonPageAliskanliklar";
         ribbonPageAliskanliklar.Text = "Alışkanlıklar";
         //
         // ribbonPageGroupAliskanliklar
         //
+        ribbonPageGroupAliskanliklar.ItemLinks.Add(btnAliskanlikYeni);
+        ribbonPageGroupAliskanliklar.ItemLinks.Add(btnAliskanlikDuzenle);
+        ribbonPageGroupAliskanliklar.ItemLinks.Add(btnAliskanlikSil);
+        ribbonPageGroupAliskanliklar.ItemLinks.Add(btnAliskanlikIsaretle, true);
+        ribbonPageGroupAliskanliklar.ItemLinks.Add(btnAliskanlikIsaretiKaldir);
         ribbonPageGroupAliskanliklar.Name = "ribbonPageGroupAliskanliklar";
         ribbonPageGroupAliskanliklar.Text = "Alışkanlık İşlemleri";
+        //
+        // ribbonPageGroupAliskanlikGorunum
+        //
+        ribbonPageGroupAliskanlikGorunum.ItemLinks.Add(btnAliskanlikYenile);
+        ribbonPageGroupAliskanlikGorunum.Name = "ribbonPageGroupAliskanlikGorunum";
+        ribbonPageGroupAliskanlikGorunum.Text = "Liste";
         //
         // ribbonPagePlan
         //
@@ -187,11 +253,18 @@ partial class MainForm
     private DevExpress.XtraBars.BarButtonItem btnGorevSil;
     private DevExpress.XtraBars.BarButtonItem btnGorevTamamla;
     private DevExpress.XtraBars.BarButtonItem btnGorevYenile;
+    private DevExpress.XtraBars.BarButtonItem btnAliskanlikYeni;
+    private DevExpress.XtraBars.BarButtonItem btnAliskanlikDuzenle;
+    private DevExpress.XtraBars.BarButtonItem btnAliskanlikSil;
+    private DevExpress.XtraBars.BarButtonItem btnAliskanlikIsaretle;
+    private DevExpress.XtraBars.BarButtonItem btnAliskanlikIsaretiKaldir;
+    private DevExpress.XtraBars.BarButtonItem btnAliskanlikYenile;
     private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPageGorevler;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupGorevler;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupGorevGorunum;
     private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPageAliskanliklar;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupAliskanliklar;
+    private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupAliskanlikGorunum;
     private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPagePlan;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupPlan;
     private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPageRapor;

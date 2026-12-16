@@ -1,5 +1,6 @@
 using SmartPlan.Business.Exceptions;
 using SmartPlan.Business.Helpers;
+using SmartPlan.Business.Models;
 using SmartPlan.DataAccess.Repositories;
 using SmartPlan.Entities;
 using SmartPlan.Entities.Enums;
@@ -84,6 +85,34 @@ public class AliskanlikService : IAliskanlikService
         var tarihler = _kayitRepository.Find(k => k.AliskanlikId == aliskanlikId).Select(k => k.Tarih);
 
         return SeriHesaplayici.Hesapla(tarihler, aliskanlik.Siklik, aliskanlik.HaftalikHedef, bugun ?? Bugun());
+    }
+
+    public List<AliskanlikOzeti> GetOzetler(DateOnly? bugun = null)
+    {
+        var gun = bugun ?? Bugun();
+        var haftaBasi = SeriHesaplayici.HaftaBasi(gun);
+
+        var kayitlar = _kayitRepository.GetAll()
+            .GroupBy(k => k.AliskanlikId)
+            .ToDictionary(g => g.Key, g => g.Select(k => k.Tarih).ToList());
+
+        return GetAll().Select(a =>
+        {
+            var tarihler = kayitlar.GetValueOrDefault(a.Id) ?? [];
+
+            return new AliskanlikOzeti
+            {
+                Id = a.Id,
+                Ad = a.Ad,
+                Aciklama = a.Aciklama,
+                Siklik = a.Siklik,
+                HaftalikHedef = a.HaftalikHedef,
+                AktifMi = a.AktifMi,
+                BugunYapildi = tarihler.Contains(gun),
+                BuHaftaYapilan = tarihler.Count(t => t >= haftaBasi && t <= gun),
+                Seri = SeriHesaplayici.Hesapla(tarihler, a.Siklik, a.HaftalikHedef, gun),
+            };
+        }).ToList();
     }
 
     private Aliskanlik Bul(int id) =>

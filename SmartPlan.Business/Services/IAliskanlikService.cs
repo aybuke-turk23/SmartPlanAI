@@ -1,3 +1,4 @@
+using SmartPlan.Business.Models;
 using SmartPlan.Entities;
 
 namespace SmartPlan.Business.Services;
@@ -32,4 +33,9 @@ public interface IAliskanlikService
     /// Güncel seri: günlükte art arda gün, haftalıkta hedefin tuttuğu art arda hafta sayısı.
     /// </summary>
     int SeriHesapla(int aliskanlikId, DateOnly? bugun = null);
+
+    /// <summary>
+    /// Tüm alışkanlıkları bugünkü durumları ve serileriyle birlikte döndürür (tek seferde, liste ekranı için).
+    /// </summary>
+    List<AliskanlikOzeti> GetOzetler(DateOnly? bugun = null);
 }

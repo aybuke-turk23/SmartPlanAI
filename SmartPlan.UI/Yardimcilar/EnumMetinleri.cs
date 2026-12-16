@@ -25,6 +25,12 @@ public static class EnumMetinleri
         [GorevDurumu.IptalEdildi] = "İptal Edildi",
     };
 
+    public static readonly IReadOnlyDictionary<Siklik, string> Sikliklar = new Dictionary<Siklik, string>
+    {
+        [Siklik.Gunluk] = "Günlük",
+        [Siklik.Haftalik] = "Haftalık",
+    };
+
     /// <summary>
     /// Bir açılır kutu (ya da grid sütunu düzenleyicisi) için enum seçeneklerini Türkçe metinlerle doldurur.
     /// </summary>
