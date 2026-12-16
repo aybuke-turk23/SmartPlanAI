@@ -222,6 +222,13 @@ public partial class AliskanliklarControl : XtraUserControl
     private void gridView_RowStyle(object sender, RowStyleEventArgs e)
     {
         if (gridView.GetRow(e.RowHandle) is AliskanlikOzeti { AktifMi: false })
+        {
             e.Appearance.ForeColor = Color.Gray;
+            e.HighPriority = true;
+
+            // Öncelikli renk seçim rengini de ezer; seçili satırın arka planı korunur.
+            if (e.RowHandle == gridView.FocusedRowHandle)
+                e.Appearance.BackColor = gridView.PaintAppearance.FocusedRow.BackColor;
+        }
     }
 }

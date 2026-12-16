@@ -144,10 +144,16 @@ public partial class GorevlerControl : XtraUserControl
         {
             e.Appearance.ForeColor = Color.Gray;
             e.Appearance.FontStyleDelta = FontStyle.Strikeout;
+            e.HighPriority = true;
         }
         else if (gorev.SonTarih < DateTime.Now)
         {
             e.Appearance.ForeColor = Color.Firebrick;
+            e.HighPriority = true;
         }
+
+        // Öncelikli renk seçim rengini de ezer; seçili satırın arka planı korunur.
+        if (e.HighPriority && e.RowHandle == gridView.FocusedRowHandle)
+            e.Appearance.BackColor = gridView.PaintAppearance.FocusedRow.BackColor;
     }
 }
