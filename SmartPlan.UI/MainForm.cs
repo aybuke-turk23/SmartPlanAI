@@ -118,4 +118,7 @@ public partial class MainForm : RibbonForm
     private void btnPlanAy_ItemClick(object sender, ItemClickEventArgs e) => _plan.AyGorunumu();
 
     private void btnPlanYenile_ItemClick(object sender, ItemClickEventArgs e) => _plan.Yenile();
+
+    // Hatalar GunumuPlanla içinde kullanıcıya gösterilir; olay işleyicisi bu yüzden async void olabilir.
+    private async void btnPlanGunumuPlanla_ItemClick(object sender, ItemClickEventArgs e) => await _plan.GunumuPlanla();
 }

@@ -1,7 +1,9 @@
 using System.ComponentModel;
 using DevExpress.XtraEditors;
 using DevExpress.XtraScheduler;
+using DevExpress.XtraSplashScreen;
 using SmartPlan.Business;
+using SmartPlan.Business.YapayZeka;
 using SmartPlan.Entities;
 using SmartPlan.UI.Yardimcilar;
 
@@ -15,6 +17,7 @@ namespace SmartPlan.UI.Plan;
 public partial class PlanControl : XtraUserControl
 {
     private bool _yukleniyor;
+    private bool _planlaniyor;
 
     public PlanControl()
     {
@@ -98,6 +101,79 @@ public partial class PlanControl : XtraUserControl
     public void AyGorunumu() => schedulerControl.ActiveViewType = SchedulerViewType.Month;
 
     public void Bugun() => schedulerControl.GoToToday();
+
+    /// <summary>
+    /// Takvimde seçili gün (geçmişse bugün) için yapay zekadan plan önerisi alır, önizleme penceresinde gösterir
+    /// ve kullanıcının onayladığı öğeleri takvime ekler.
+    /// </summary>
+    public async Task GunumuPlanla()
+    {
+        if (_planlaniyor)
+            return;
+
+        var bugun = DateOnly.FromDateTime(DateTime.Today);
+        var gun = DateOnly.FromDateTime(schedulerControl.SelectedInterval.Start);
+
+        if (gun < bugun)
+            gun = bugun;
+
+        List<Gorev> gorevler = [];
+        List<PlanOgesi> mevcutPlanlar = [];
+
+        var okundu = Hata.Yakala(FindForm(), () =>
+        {
+            using var servisler = new SmartPlanServisleri();
+            gorevler = servisler.Gorevler.GetAll();
+            mevcutPlanlar = servisler.Plan.GetGun(gun);
+        });
+
+        if (!okundu)
+            return;
+
+        GunPlaniOnerisi? oneri = null;
+        _planlaniyor = true;
+
+        try
+        {
+            await Hata.YakalaAsync(FindForm(), async () =>
+            {
+                // Veritabanı bağlantısı istek sürerken açık tutulmaz; yalnızca okunan veriler gönderilir.
+                var bekleme = SplashScreenManager.ShowOverlayForm(this);
+
+                try
+                {
+                    oneri = await new GunPlanlayici().OneriAlAsync(gun, gorevler, mevcutPlanlar);
+                }
+                finally
+                {
+                    SplashScreenManager.CloseOverlayForm(bekleme);
+                }
+            });
+        }
+        finally
+        {
+            _planlaniyor = false;
+        }
+
+        if (oneri is null)
+            return;
+
+        if (oneri.Oneriler.Count == 0)
+        {
+            XtraMessageBox.Show(FindForm(),
+                "Yapay zeka bu gün için uygun bir öneri üretemedi. Günün boş saatleri dolu olabilir; başka bir gün deneyin.",
+                "Günümü Planla", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        using var form = new GunPlaniForm(oneri);
+
+        if (form.ShowDialog(FindForm()) != DialogResult.OK)
+            return;
+
+        schedulerControl.Start = gun.ToDateTime(TimeOnly.MinValue);
+        Yenile();
+    }
 
     private void Duzenle(int id)
     {

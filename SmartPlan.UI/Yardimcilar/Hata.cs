@@ -18,16 +18,36 @@ public static class Hata
             islem();
             return true;
         }
-        catch (IsKuraliException ex)
+        catch (Exception ex)
         {
-            XtraMessageBox.Show(sahip, ex.Message, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            Goster(sahip, ex);
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// <see cref="Yakala"/> metodunun beklenebilir (async) işlemler için sürümü.
+    /// </summary>
+    public static async Task<bool> YakalaAsync(IWin32Window? sahip, Func<Task> islem)
+    {
+        try
+        {
+            await islem();
+            return true;
         }
         catch (Exception ex)
         {
+            Goster(sahip, ex);
+            return false;
+        }
+    }
+
+    private static void Goster(IWin32Window? sahip, Exception ex)
+    {
+        if (ex is IsKuraliException)
+            XtraMessageBox.Show(sahip, ex.Message, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        else
             XtraMessageBox.Show(sahip, "Beklenmeyen bir hata oluştu:\n\n" + ex.Message, "Hata",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-
-        return false;
     }
 }

@@ -44,7 +44,7 @@ UI → Business → DataAccess → Entities
 
 Yakında eklenecek.
 
-Gemini API anahtarı `GEMINI_API_KEY` ortam değişkeninde tutulacaktır; anahtar repoya eklenmeyecektir.
+Gemini API anahtarı `GEMINI_API_KEY` ortam değişkeninde tutulur; anahtar repoya eklenmez. Kullanılan model varsayılan olarak `gemini-3.5-flash-lite`'tır; başka bir model için `GEMINI_MODEL` ortam değişkenine model adı verilebilir. Ortam değişkenini tanımladıktan sonra uygulamayı (Visual Studio'dan çalıştırılıyorsa Visual Studio'yu) yeniden başlatmak gerekir.
 
 ## Proje Durumu
 
