@@ -49,9 +49,11 @@ partial class MainForm
         btnPlanAy = new DevExpress.XtraBars.BarButtonItem();
         btnPlanYenile = new DevExpress.XtraBars.BarButtonItem();
         btnPlanGunumuPlanla = new DevExpress.XtraBars.BarButtonItem();
+        btnGorevDogalDil = new DevExpress.XtraBars.BarButtonItem();
         ribbonPageGorevler = new DevExpress.XtraBars.Ribbon.RibbonPage();
         ribbonPageGroupGorevler = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
         ribbonPageGroupGorevGorunum = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+        ribbonPageGroupGorevYapayZeka = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
         ribbonPageAliskanliklar = new DevExpress.XtraBars.Ribbon.RibbonPage();
         ribbonPageGroupAliskanliklar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
         ribbonPageGroupAliskanlikGorunum = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
@@ -69,9 +71,9 @@ partial class MainForm
         // ribbonControl
         //
         ribbonControl.ExpandCollapseItem.Id = 0;
-        ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, btnGorevYeni, btnGorevDuzenle, btnGorevSil, btnGorevTamamla, btnGorevYenile, btnAliskanlikYeni, btnAliskanlikDuzenle, btnAliskanlikSil, btnAliskanlikIsaretle, btnAliskanlikIsaretiKaldir, btnAliskanlikYenile, btnPlanYeni, btnPlanDuzenle, btnPlanSil, btnPlanBugun, btnPlanGun, btnPlanHafta, btnPlanAy, btnPlanYenile, btnPlanGunumuPlanla });
+        ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, btnGorevYeni, btnGorevDuzenle, btnGorevSil, btnGorevTamamla, btnGorevYenile, btnAliskanlikYeni, btnAliskanlikDuzenle, btnAliskanlikSil, btnAliskanlikIsaretle, btnAliskanlikIsaretiKaldir, btnAliskanlikYenile, btnPlanYeni, btnPlanDuzenle, btnPlanSil, btnPlanBugun, btnPlanGun, btnPlanHafta, btnPlanAy, btnPlanYenile, btnPlanGunumuPlanla, btnGorevDogalDil });
         ribbonControl.Location = new Point(0, 0);
-        ribbonControl.MaxItemId = 21;
+        ribbonControl.MaxItemId = 22;
         ribbonControl.Name = "ribbonControl";
         ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPageGorevler, ribbonPageAliskanliklar, ribbonPagePlan, ribbonPageRapor });
         ribbonControl.Size = new Size(1000, 158);
@@ -239,9 +241,19 @@ partial class MainForm
         btnPlanGunumuPlanla.Hint = "Takvimde seçili gün için açık görevlerinizden yapay zekayla plan önerisi alın.";
         btnPlanGunumuPlanla.ItemClick += btnPlanGunumuPlanla_ItemClick;
         //
+        // btnGorevDogalDil
+        //
+        btnGorevDogalDil.Caption = "Doğal Dille Ekle";
+        btnGorevDogalDil.Id = 21;
+        btnGorevDogalDil.ImageOptions.ImageUri.Uri = "AddItem";
+        btnGorevDogalDil.Name = "btnGorevDogalDil";
+        btnGorevDogalDil.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+        btnGorevDogalDil.Hint = "Görevi kendi cümlelerinizle yazın; yapay zeka başlık, tarih, öncelik ve süreyi doldursun.";
+        btnGorevDogalDil.ItemClick += btnGorevDogalDil_ItemClick;
+        //
         // ribbonPageGorevler
         //
-        ribbonPageGorevler.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroupGorevler, ribbonPageGroupGorevGorunum });
+        ribbonPageGorevler.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroupGorevler, ribbonPageGroupGorevGorunum, ribbonPageGroupGorevYapayZeka });
         ribbonPageGorevler.Name = "ribbonPageGorevler";
         ribbonPageGorevler.Text = "Görevler";
         //
@@ -259,6 +271,13 @@ partial class MainForm
         ribbonPageGroupGorevGorunum.ItemLinks.Add(btnGorevYenile);
         ribbonPageGroupGorevGorunum.Name = "ribbonPageGroupGorevGorunum";
         ribbonPageGroupGorevGorunum.Text = "Liste";
+        //
+        // ribbonPageGroupGorevYapayZeka
+        //
+        ribbonPageGroupGorevYapayZeka.ItemLinks.Add(btnGorevDogalDil);
+        ribbonPageGroupGorevYapayZeka.AllowTextClipping = false;
+        ribbonPageGroupGorevYapayZeka.Name = "ribbonPageGroupGorevYapayZeka";
+        ribbonPageGroupGorevYapayZeka.Text = "Yapay Zeka";
         //
         // ribbonPageAliskanliklar
         //
@@ -373,9 +392,11 @@ partial class MainForm
     private DevExpress.XtraBars.BarButtonItem btnPlanAy;
     private DevExpress.XtraBars.BarButtonItem btnPlanYenile;
     private DevExpress.XtraBars.BarButtonItem btnPlanGunumuPlanla;
+    private DevExpress.XtraBars.BarButtonItem btnGorevDogalDil;
     private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPageGorevler;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupGorevler;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupGorevGorunum;
+    private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupGorevYapayZeka;
     private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPageAliskanliklar;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupAliskanliklar;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupAliskanlikGorunum;

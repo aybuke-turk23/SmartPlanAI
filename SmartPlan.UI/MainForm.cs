@@ -91,6 +91,8 @@ public partial class MainForm : RibbonForm
 
     private void btnGorevYenile_ItemClick(object sender, ItemClickEventArgs e) => _gorevler.Yenile();
 
+    private void btnGorevDogalDil_ItemClick(object sender, ItemClickEventArgs e) => _gorevler.DogalDilleEkle();
+
     private void btnAliskanlikYeni_ItemClick(object sender, ItemClickEventArgs e) => _aliskanliklar.Yeni();
 
     private void btnAliskanlikDuzenle_ItemClick(object sender, ItemClickEventArgs e) => _aliskanliklar.Duzenle();

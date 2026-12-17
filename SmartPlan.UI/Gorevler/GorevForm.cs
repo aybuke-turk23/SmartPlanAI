@@ -17,13 +17,16 @@ public partial class GorevForm : XtraForm
 
     private readonly Gorev? _duzenlenen;
 
-    /// <param name="gorev">Düzenlenecek görev; yeni görev için null.</param>
+    /// <param name="gorev">
+    /// Düzenlenecek görev; yeni görev için null. Kaydedilmemiş bir görev (Id = 0) verilirse
+    /// form onun değerleriyle dolu olarak yeni görev ekler (ör. doğal dille oluşturulan taslak).
+    /// </param>
     public GorevForm(Gorev? gorev = null)
     {
         InitializeComponent();
 
         _duzenlenen = gorev;
-        Text = gorev is null ? "Yeni Görev" : "Görevi Düzenle";
+        Text = gorev is null || gorev.Id == 0 ? "Yeni Görev" : "Görevi Düzenle";
 
         EnumMetinleri.Doldur(cmbOncelik.Properties, EnumMetinleri.Oncelikler);
         EnumMetinleri.Doldur(cmbDurum.Properties, EnumMetinleri.GorevDurumlari);

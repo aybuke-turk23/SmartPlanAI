@@ -52,6 +52,30 @@ public partial class GorevlerControl : XtraUserControl
             Yenile(form.KaydedilenId);
     }
 
+    /// <summary>
+    /// Görevi serbest metinden yapay zekayla oluşturur; taslak kaydedilmeden önce görev formunda gösterilir.
+    /// </summary>
+    public void DogalDilleEkle()
+    {
+        Gorev? taslak;
+
+        using (var dogalDil = new DogalDilGorevForm())
+        {
+            if (dogalDil.ShowDialog(FindForm()) != DialogResult.OK)
+                return;
+
+            taslak = dogalDil.Taslak;
+        }
+
+        if (taslak is null)
+            return;
+
+        using var form = new GorevForm(taslak);
+
+        if (form.ShowDialog(FindForm()) == DialogResult.OK)
+            Yenile(form.KaydedilenId);
+    }
+
     public void Duzenle()
     {
         if (SeciliGorevYoksaUyar() is not Gorev gorev)
