@@ -4,6 +4,8 @@ using DevExpress.XtraEditors;
 using SmartPlan.UI.Aliskanliklar;
 using SmartPlan.UI.Gorevler;
 using SmartPlan.UI.Plan;
+using SmartPlan.UI.Rapor;
+using SmartPlan.UI.Yardimcilar;
 
 namespace SmartPlan.UI;
 
@@ -14,6 +16,8 @@ public partial class MainForm : RibbonForm
     private readonly AliskanliklarControl _aliskanliklar = new() { Dock = DockStyle.Fill };
 
     private readonly PlanControl _plan = new() { Dock = DockStyle.Fill };
+
+    private readonly HaftalikOzetControl _rapor = new() { Dock = DockStyle.Fill };
 
     private readonly LabelControl _hazirlaniyor = new()
     {
@@ -35,6 +39,7 @@ public partial class MainForm : RibbonForm
             [ribbonPageGorevler] = _gorevler,
             [ribbonPageAliskanliklar] = _aliskanliklar,
             [ribbonPagePlan] = _plan,
+            [ribbonPageRapor] = _rapor,
         };
     }
 
@@ -53,6 +58,7 @@ public partial class MainForm : RibbonForm
         _gorevler.Dispose();
         _aliskanliklar.Dispose();
         _plan.Dispose();
+        _rapor.Dispose();
         _hazirlaniyor.Dispose();
         base.OnFormClosed(e);
     }
@@ -79,6 +85,10 @@ public partial class MainForm : RibbonForm
         // Görev başlıkları ya da silinen görevler takvimdeki bağlantıları etkileyebilir.
         if (ribbonControl.SelectedPage == ribbonPagePlan)
             _plan.Yenile();
+
+        // Diğer sayfalarda yapılan değişiklikler özete yansısın diye her dönüşte yeniden hesaplanır.
+        if (ribbonControl.SelectedPage == ribbonPageRapor)
+            _rapor.Yenile();
     }
 
     private void btnGorevYeni_ItemClick(object sender, ItemClickEventArgs e) => _gorevler.Yeni();
@@ -92,6 +102,26 @@ public partial class MainForm : RibbonForm
     private void btnGorevYenile_ItemClick(object sender, ItemClickEventArgs e) => _gorevler.Yenile();
 
     private void btnGorevDogalDil_ItemClick(object sender, ItemClickEventArgs e) => _gorevler.DogalDilleEkle();
+
+    private void btnGorevExcel_ItemClick(object sender, ItemClickEventArgs e) => _gorevler.DisaAktar(DosyaBicimi.Excel);
+
+    private void btnGorevPdf_ItemClick(object sender, ItemClickEventArgs e) => _gorevler.DisaAktar(DosyaBicimi.Pdf);
+
+    private void btnAliskanlikExcel_ItemClick(object sender, ItemClickEventArgs e) => _aliskanliklar.DisaAktar(DosyaBicimi.Excel);
+
+    private void btnAliskanlikPdf_ItemClick(object sender, ItemClickEventArgs e) => _aliskanliklar.DisaAktar(DosyaBicimi.Pdf);
+
+    private void btnRaporOnceki_ItemClick(object sender, ItemClickEventArgs e) => _rapor.OncekiHafta();
+
+    private void btnRaporBuHafta_ItemClick(object sender, ItemClickEventArgs e) => _rapor.BuHafta();
+
+    private void btnRaporSonraki_ItemClick(object sender, ItemClickEventArgs e) => _rapor.SonrakiHafta();
+
+    private void btnRaporYenile_ItemClick(object sender, ItemClickEventArgs e) => _rapor.Yenile();
+
+    private void btnRaporExcel_ItemClick(object sender, ItemClickEventArgs e) => _rapor.DisaAktar(DosyaBicimi.Excel);
+
+    private void btnRaporPdf_ItemClick(object sender, ItemClickEventArgs e) => _rapor.DisaAktar(DosyaBicimi.Pdf);
 
     private void btnAliskanlikYeni_ItemClick(object sender, ItemClickEventArgs e) => _aliskanliklar.Yeni();
 

@@ -128,6 +128,21 @@ public partial class GorevlerControl : XtraUserControl
         Yenile(gorev.Id);
     }
 
+    /// <summary>
+    /// Listeyi ekranda görüldüğü haliyle (arama ve sıralama dahil) Excel'e ya da PDF'e aktarır.
+    /// </summary>
+    public void DisaAktar(DosyaBicimi bicim)
+    {
+        if (gridView.DataRowCount == 0)
+        {
+            XtraMessageBox.Show(FindForm(), "Dışa aktarılacak görev yok.", "Bilgi",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        DisaAktarma.Liste(FindForm(), gridControl, bicim, "Görevler", $"Gorevler_{DateTime.Today:yyyy-MM-dd}");
+    }
+
     private Gorev? SeciliGorevYoksaUyar()
     {
         var gorev = SeciliGorev;
@@ -176,8 +191,8 @@ public partial class GorevlerControl : XtraUserControl
             e.HighPriority = true;
         }
 
-        // Öncelikli renk seçim rengini de ezer; seçili satırın arka planı korunur.
-        if (e.HighPriority && e.RowHandle == gridView.FocusedRowHandle)
+        // Öncelikli renk seçim rengini de ezer; seçili satırın arka planı korunur (yazdırırken değil).
+        if (e.HighPriority && e.RowHandle == gridView.FocusedRowHandle && !DisaAktarma.Yazdiriliyor)
             e.Appearance.BackColor = gridView.PaintAppearance.FocusedRow.BackColor;
     }
 }

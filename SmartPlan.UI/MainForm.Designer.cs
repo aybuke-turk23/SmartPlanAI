@@ -50,10 +50,23 @@ partial class MainForm
         btnPlanYenile = new DevExpress.XtraBars.BarButtonItem();
         btnPlanGunumuPlanla = new DevExpress.XtraBars.BarButtonItem();
         btnGorevDogalDil = new DevExpress.XtraBars.BarButtonItem();
+        btnGorevExcel = new DevExpress.XtraBars.BarButtonItem();
+        btnGorevPdf = new DevExpress.XtraBars.BarButtonItem();
+        btnAliskanlikExcel = new DevExpress.XtraBars.BarButtonItem();
+        btnAliskanlikPdf = new DevExpress.XtraBars.BarButtonItem();
+        btnRaporOnceki = new DevExpress.XtraBars.BarButtonItem();
+        btnRaporBuHafta = new DevExpress.XtraBars.BarButtonItem();
+        btnRaporSonraki = new DevExpress.XtraBars.BarButtonItem();
+        btnRaporYenile = new DevExpress.XtraBars.BarButtonItem();
+        btnRaporExcel = new DevExpress.XtraBars.BarButtonItem();
+        btnRaporPdf = new DevExpress.XtraBars.BarButtonItem();
         ribbonPageGorevler = new DevExpress.XtraBars.Ribbon.RibbonPage();
         ribbonPageGroupGorevler = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
         ribbonPageGroupGorevGorunum = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
         ribbonPageGroupGorevYapayZeka = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+        ribbonPageGroupGorevDisaAktar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+        ribbonPageGroupAliskanlikDisaAktar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+        ribbonPageGroupRaporDisaAktar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
         ribbonPageAliskanliklar = new DevExpress.XtraBars.Ribbon.RibbonPage();
         ribbonPageGroupAliskanliklar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
         ribbonPageGroupAliskanlikGorunum = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
@@ -71,9 +84,9 @@ partial class MainForm
         // ribbonControl
         //
         ribbonControl.ExpandCollapseItem.Id = 0;
-        ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, btnGorevYeni, btnGorevDuzenle, btnGorevSil, btnGorevTamamla, btnGorevYenile, btnAliskanlikYeni, btnAliskanlikDuzenle, btnAliskanlikSil, btnAliskanlikIsaretle, btnAliskanlikIsaretiKaldir, btnAliskanlikYenile, btnPlanYeni, btnPlanDuzenle, btnPlanSil, btnPlanBugun, btnPlanGun, btnPlanHafta, btnPlanAy, btnPlanYenile, btnPlanGunumuPlanla, btnGorevDogalDil });
+        ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, btnGorevYeni, btnGorevDuzenle, btnGorevSil, btnGorevTamamla, btnGorevYenile, btnAliskanlikYeni, btnAliskanlikDuzenle, btnAliskanlikSil, btnAliskanlikIsaretle, btnAliskanlikIsaretiKaldir, btnAliskanlikYenile, btnPlanYeni, btnPlanDuzenle, btnPlanSil, btnPlanBugun, btnPlanGun, btnPlanHafta, btnPlanAy, btnPlanYenile, btnPlanGunumuPlanla, btnGorevDogalDil, btnGorevExcel, btnGorevPdf, btnAliskanlikExcel, btnAliskanlikPdf, btnRaporOnceki, btnRaporBuHafta, btnRaporSonraki, btnRaporYenile, btnRaporExcel, btnRaporPdf });
         ribbonControl.Location = new Point(0, 0);
-        ribbonControl.MaxItemId = 22;
+        ribbonControl.MaxItemId = 32;
         ribbonControl.Name = "ribbonControl";
         ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPageGorevler, ribbonPageAliskanliklar, ribbonPagePlan, ribbonPageRapor });
         ribbonControl.Size = new Size(1000, 158);
@@ -251,9 +264,95 @@ partial class MainForm
         btnGorevDogalDil.Hint = "Görevi kendi cümlelerinizle yazın; yapay zeka başlık, tarih, öncelik ve süreyi doldursun.";
         btnGorevDogalDil.ItemClick += btnGorevDogalDil_ItemClick;
         //
+        // btnGorevExcel
+        //
+        btnGorevExcel.Caption = "Excel'e Aktar";
+        btnGorevExcel.Id = 22;
+        btnGorevExcel.ImageOptions.ImageUri.Uri = "ExportToXLSX";
+        btnGorevExcel.Name = "btnGorevExcel";
+        btnGorevExcel.Hint = "Görev listesini Excel dosyası olarak kaydedin.";
+        btnGorevExcel.ItemClick += btnGorevExcel_ItemClick;
+        //
+        // btnGorevPdf
+        //
+        btnGorevPdf.Caption = "PDF'e Aktar";
+        btnGorevPdf.Id = 23;
+        btnGorevPdf.ImageOptions.ImageUri.Uri = "ExportToPDF";
+        btnGorevPdf.Name = "btnGorevPdf";
+        btnGorevPdf.Hint = "Görev listesini PDF dosyası olarak kaydedin.";
+        btnGorevPdf.ItemClick += btnGorevPdf_ItemClick;
+        //
+        // btnAliskanlikExcel
+        //
+        btnAliskanlikExcel.Caption = "Excel'e Aktar";
+        btnAliskanlikExcel.Id = 24;
+        btnAliskanlikExcel.ImageOptions.ImageUri.Uri = "ExportToXLSX";
+        btnAliskanlikExcel.Name = "btnAliskanlikExcel";
+        btnAliskanlikExcel.Hint = "Alışkanlık listesini Excel dosyası olarak kaydedin.";
+        btnAliskanlikExcel.ItemClick += btnAliskanlikExcel_ItemClick;
+        //
+        // btnAliskanlikPdf
+        //
+        btnAliskanlikPdf.Caption = "PDF'e Aktar";
+        btnAliskanlikPdf.Id = 25;
+        btnAliskanlikPdf.ImageOptions.ImageUri.Uri = "ExportToPDF";
+        btnAliskanlikPdf.Name = "btnAliskanlikPdf";
+        btnAliskanlikPdf.Hint = "Alışkanlık listesini PDF dosyası olarak kaydedin.";
+        btnAliskanlikPdf.ItemClick += btnAliskanlikPdf_ItemClick;
+        //
+        // btnRaporOnceki
+        //
+        btnRaporOnceki.Caption = "Önceki Hafta";
+        btnRaporOnceki.Id = 26;
+        btnRaporOnceki.ImageOptions.ImageUri.Uri = "Prev";
+        btnRaporOnceki.Name = "btnRaporOnceki";
+        btnRaporOnceki.ItemClick += btnRaporOnceki_ItemClick;
+        //
+        // btnRaporBuHafta
+        //
+        btnRaporBuHafta.Caption = "Bu Hafta";
+        btnRaporBuHafta.Id = 27;
+        btnRaporBuHafta.ImageOptions.ImageUri.Uri = "Today";
+        btnRaporBuHafta.Name = "btnRaporBuHafta";
+        btnRaporBuHafta.ItemClick += btnRaporBuHafta_ItemClick;
+        //
+        // btnRaporSonraki
+        //
+        btnRaporSonraki.Caption = "Sonraki Hafta";
+        btnRaporSonraki.Id = 28;
+        btnRaporSonraki.ImageOptions.ImageUri.Uri = "Next";
+        btnRaporSonraki.Name = "btnRaporSonraki";
+        btnRaporSonraki.ItemClick += btnRaporSonraki_ItemClick;
+        //
+        // btnRaporYenile
+        //
+        btnRaporYenile.Caption = "Yenile";
+        btnRaporYenile.Id = 29;
+        btnRaporYenile.ImageOptions.ImageUri.Uri = "Refresh";
+        btnRaporYenile.Name = "btnRaporYenile";
+        btnRaporYenile.ItemClick += btnRaporYenile_ItemClick;
+        //
+        // btnRaporExcel
+        //
+        btnRaporExcel.Caption = "Excel'e Aktar";
+        btnRaporExcel.Id = 30;
+        btnRaporExcel.ImageOptions.ImageUri.Uri = "ExportToXLSX";
+        btnRaporExcel.Name = "btnRaporExcel";
+        btnRaporExcel.Hint = "Haftalık özeti Excel dosyası olarak kaydedin.";
+        btnRaporExcel.ItemClick += btnRaporExcel_ItemClick;
+        //
+        // btnRaporPdf
+        //
+        btnRaporPdf.Caption = "PDF'e Aktar";
+        btnRaporPdf.Id = 31;
+        btnRaporPdf.ImageOptions.ImageUri.Uri = "ExportToPDF";
+        btnRaporPdf.Name = "btnRaporPdf";
+        btnRaporPdf.Hint = "Haftalık özeti PDF dosyası olarak kaydedin.";
+        btnRaporPdf.ItemClick += btnRaporPdf_ItemClick;
+        //
         // ribbonPageGorevler
         //
-        ribbonPageGorevler.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroupGorevler, ribbonPageGroupGorevGorunum, ribbonPageGroupGorevYapayZeka });
+        ribbonPageGorevler.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroupGorevler, ribbonPageGroupGorevGorunum, ribbonPageGroupGorevYapayZeka, ribbonPageGroupGorevDisaAktar });
         ribbonPageGorevler.Name = "ribbonPageGorevler";
         ribbonPageGorevler.Text = "Görevler";
         //
@@ -279,9 +378,16 @@ partial class MainForm
         ribbonPageGroupGorevYapayZeka.Name = "ribbonPageGroupGorevYapayZeka";
         ribbonPageGroupGorevYapayZeka.Text = "Yapay Zeka";
         //
+        // ribbonPageGroupGorevDisaAktar
+        //
+        ribbonPageGroupGorevDisaAktar.ItemLinks.Add(btnGorevExcel);
+        ribbonPageGroupGorevDisaAktar.ItemLinks.Add(btnGorevPdf);
+        ribbonPageGroupGorevDisaAktar.Name = "ribbonPageGroupGorevDisaAktar";
+        ribbonPageGroupGorevDisaAktar.Text = "Dışa Aktar";
+        //
         // ribbonPageAliskanliklar
         //
-        ribbonPageAliskanliklar.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroupAliskanliklar, ribbonPageGroupAliskanlikGorunum });
+        ribbonPageAliskanliklar.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroupAliskanliklar, ribbonPageGroupAliskanlikGorunum, ribbonPageGroupAliskanlikDisaAktar });
         ribbonPageAliskanliklar.Name = "ribbonPageAliskanliklar";
         ribbonPageAliskanliklar.Text = "Alışkanlıklar";
         //
@@ -300,6 +406,13 @@ partial class MainForm
         ribbonPageGroupAliskanlikGorunum.ItemLinks.Add(btnAliskanlikYenile);
         ribbonPageGroupAliskanlikGorunum.Name = "ribbonPageGroupAliskanlikGorunum";
         ribbonPageGroupAliskanlikGorunum.Text = "Liste";
+        //
+        // ribbonPageGroupAliskanlikDisaAktar
+        //
+        ribbonPageGroupAliskanlikDisaAktar.ItemLinks.Add(btnAliskanlikExcel);
+        ribbonPageGroupAliskanlikDisaAktar.ItemLinks.Add(btnAliskanlikPdf);
+        ribbonPageGroupAliskanlikDisaAktar.Name = "ribbonPageGroupAliskanlikDisaAktar";
+        ribbonPageGroupAliskanlikDisaAktar.Text = "Dışa Aktar";
         //
         // ribbonPagePlan
         //
@@ -334,14 +447,25 @@ partial class MainForm
         //
         // ribbonPageRapor
         //
-        ribbonPageRapor.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroupRapor });
+        ribbonPageRapor.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroupRapor, ribbonPageGroupRaporDisaAktar });
         ribbonPageRapor.Name = "ribbonPageRapor";
         ribbonPageRapor.Text = "Rapor";
         //
         // ribbonPageGroupRapor
         //
+        ribbonPageGroupRapor.ItemLinks.Add(btnRaporOnceki);
+        ribbonPageGroupRapor.ItemLinks.Add(btnRaporBuHafta);
+        ribbonPageGroupRapor.ItemLinks.Add(btnRaporSonraki);
+        ribbonPageGroupRapor.ItemLinks.Add(btnRaporYenile, true);
         ribbonPageGroupRapor.Name = "ribbonPageGroupRapor";
-        ribbonPageGroupRapor.Text = "Rapor İşlemleri";
+        ribbonPageGroupRapor.Text = "Haftalık Özet";
+        //
+        // ribbonPageGroupRaporDisaAktar
+        //
+        ribbonPageGroupRaporDisaAktar.ItemLinks.Add(btnRaporExcel);
+        ribbonPageGroupRaporDisaAktar.ItemLinks.Add(btnRaporPdf);
+        ribbonPageGroupRaporDisaAktar.Name = "ribbonPageGroupRaporDisaAktar";
+        ribbonPageGroupRaporDisaAktar.Text = "Dışa Aktar";
         //
         // panelIcerik
         //
@@ -393,10 +517,23 @@ partial class MainForm
     private DevExpress.XtraBars.BarButtonItem btnPlanYenile;
     private DevExpress.XtraBars.BarButtonItem btnPlanGunumuPlanla;
     private DevExpress.XtraBars.BarButtonItem btnGorevDogalDil;
+    private DevExpress.XtraBars.BarButtonItem btnGorevExcel;
+    private DevExpress.XtraBars.BarButtonItem btnGorevPdf;
+    private DevExpress.XtraBars.BarButtonItem btnAliskanlikExcel;
+    private DevExpress.XtraBars.BarButtonItem btnAliskanlikPdf;
+    private DevExpress.XtraBars.BarButtonItem btnRaporOnceki;
+    private DevExpress.XtraBars.BarButtonItem btnRaporBuHafta;
+    private DevExpress.XtraBars.BarButtonItem btnRaporSonraki;
+    private DevExpress.XtraBars.BarButtonItem btnRaporYenile;
+    private DevExpress.XtraBars.BarButtonItem btnRaporExcel;
+    private DevExpress.XtraBars.BarButtonItem btnRaporPdf;
     private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPageGorevler;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupGorevler;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupGorevGorunum;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupGorevYapayZeka;
+    private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupGorevDisaAktar;
+    private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupAliskanlikDisaAktar;
+    private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupRaporDisaAktar;
     private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPageAliskanliklar;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupAliskanliklar;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupAliskanlikGorunum;

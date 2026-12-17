@@ -24,11 +24,15 @@ public sealed class SmartPlanServisleri : IDisposable
 
         var kategoriRepository = new EfRepository<Kategori>(_context);
         var gorevRepository = new EfRepository<Gorev>(_context);
+        var aliskanlikRepository = new EfRepository<Aliskanlik>(_context);
+        var kayitRepository = new EfRepository<AliskanlikKaydi>(_context);
+        var planRepository = new EfRepository<PlanOgesi>(_context);
 
         Kategoriler = new KategoriService(kategoriRepository);
         Gorevler = new GorevService(gorevRepository, kategoriRepository);
-        Aliskanliklar = new AliskanlikService(new EfRepository<Aliskanlik>(_context), new EfRepository<AliskanlikKaydi>(_context));
-        Plan = new PlanService(new EfRepository<PlanOgesi>(_context), gorevRepository);
+        Aliskanliklar = new AliskanlikService(aliskanlikRepository, kayitRepository);
+        Plan = new PlanService(planRepository, gorevRepository);
+        Raporlar = new RaporService(gorevRepository, planRepository, aliskanlikRepository, kayitRepository);
     }
 
     public IKategoriService Kategoriler { get; }
@@ -38,6 +42,8 @@ public sealed class SmartPlanServisleri : IDisposable
     public IAliskanlikService Aliskanliklar { get; }
 
     public IPlanService Plan { get; }
+
+    public IRaporService Raporlar { get; }
 
     /// <summary>
     /// Veritabanı yoksa oluşturur, bekleyen migration'ları uygular. Uygulama açılırken bir kez çağrılır.

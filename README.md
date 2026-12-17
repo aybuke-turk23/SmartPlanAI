@@ -2,15 +2,15 @@
 
 SmartPlan AI, kullanıcıların günlük görev, alışkanlık ve zaman planlarını yönetmelerini sağlayan yapay zeka destekli bir masaüstü uygulamasıdır. Nesne Tabanlı Programlama dersi dönem projesi olarak geliştirilmektedir.
 
-## Planlanan Özellikler
+## Özellikler
 
 - **Görev yönetimi:** Görev ekleme, listeleme, güncelleme ve silme (CRUD); kategori, öncelik ve durum bilgisi
-- **Alışkanlık takibi:** Günlük alışkanlıkların işaretlenmesi ve seri (streak) hesabı
-- **Zaman planı:** Takvim görünümünde planlama
-- **Yapay zeka ile "Günümü Planla":** Görevlere göre günlük plan önerisi
-- **Doğal dille görev ekleme:** Serbest metinden görev oluşturma
-- **Haftalık özet:** Haftanın görev ve alışkanlık özeti
-- **Dışa aktarma:** Excel ve PDF formatında dışa aktarma
+- **Alışkanlık takibi:** Günlük ve haftalık alışkanlıkların işaretlenmesi ve seri (streak) hesabı
+- **Zaman planı:** Takvimde gün, hafta ve ay görünümüyle planlama
+- **Yapay zeka ile "Günümü Planla":** Açık görevlere göre günlük plan önerisi; kullanıcı onayladıklarını takvime ekler
+- **Doğal dille görev ekleme:** "Cuma 17:00'ye kadar fizik raporunu bitir, önemli" gibi serbest metinden görev oluşturma
+- **Haftalık özet:** Haftanın tamamlanan, açık ve kaçırılan görevleri, takvimdeki toplam süre ve alışkanlık başarısı
+- **Dışa aktarma:** Görev ve alışkanlık listeleri ile haftalık özetin Excel (.xlsx) ve PDF olarak kaydedilmesi
 
 ## Teknolojiler
 
@@ -42,10 +42,69 @@ UI → Business → DataAccess → Entities
 
 ## Kurulum
 
-Yakında eklenecek.
+### Gereksinimler
 
-Gemini API anahtarı `GEMINI_API_KEY` ortam değişkeninde tutulur; anahtar repoya eklenmez. Kullanılan model varsayılan olarak `gemini-3.5-flash-lite`'tır; başka bir model için `GEMINI_MODEL` ortam değişkenine model adı verilebilir. Ortam değişkenini tanımladıktan sonra uygulamayı (Visual Studio'dan çalıştırılıyorsa Visual Studio'yu) yeniden başlatmak gerekir.
+- Windows 10 ya da 11
+- Visual Studio 2022 (17.12 veya üzeri), **.NET masaüstü geliştirme** iş yüküyle
+- .NET 9 SDK (Visual Studio ile birlikte gelir)
+- SQL Server Express LocalDB: Visual Studio Installer'da **Veri depolama ve işleme** iş yükü ya da tek bileşen olarak *SQL Server Express LocalDB* seçilerek kurulur
+- DevExpress WinForms 26.1 (lisans ya da 30 günlük deneme sürümü)
+- Yapay zeka özellikleri için (isteğe bağlı) bir Google Gemini API anahtarı
+
+### Adımlar
+
+1. Repoyu klonlayın:
+
+   ```
+   git clone https://github.com/aybuke-turk23/SmartPlanAI.git
+   ```
+
+2. DevExpress paketlerinin indirilebilmesi için NuGet kaynağını tanımlayın:
+   - DevExpress kurulum programı (Unified Component Installer) ile kurulum yaptıysanız yerel paket kaynağı kendiliğinden eklenir; bu adımı atlayabilirsiniz.
+   - Kurmadıysanız [nuget.devexpress.com](https://nuget.devexpress.com) adresinden kişisel kaynak adresinizi alın ve ekleyin:
+
+     ```
+     dotnet nuget add source https://nuget.devexpress.com/<KAYNAK_ANAHTARINIZ>/api/v3/index.json -n DevExpress
+     ```
+
+3. `SmartPlan.sln` dosyasını Visual Studio'da açın, `SmartPlan.UI` projesini başlangıç projesi yapın ve **F5** ile çalıştırın. Komut satırından çalıştırmak için:
+
+   ```
+   dotnet run --project SmartPlan.UI
+   ```
+
+4. Veritabanı için ek bir işlem gerekmez: uygulama ilk açılışta LocalDB üzerinde `SmartPlanDb` veritabanını oluşturur ve bekleyen migration'ları uygular. Bağlantı cümlesi `SmartPlan.DataAccess/VeritabaniAyarlari.cs` dosyasındadır.
+
+### Yapay zeka (Gemini) ayarı
+
+"Günümü Planla" ve "Doğal Dille Ekle" özellikleri Google Gemini API'sini kullanır. Bu özellikler dışında uygulama anahtar olmadan da çalışır.
+
+1. [Google AI Studio](https://aistudio.google.com/apikey) üzerinden bir API anahtarı oluşturun.
+2. Anahtarı kullanıcı ortam değişkeni olarak tanımlayın (komut istemi ya da PowerShell):
+
+   ```
+   setx GEMINI_API_KEY "api-anahtariniz"
+   ```
+
+3. Uygulamayı (Visual Studio'dan çalıştırıyorsanız Visual Studio'yu) kapatıp yeniden açın; yeni ortam değişkeni ancak böyle görülür.
+
+Anahtar yalnızca ortam değişkeninde tutulur, repoya eklenmez. Kullanılan model varsayılan olarak `gemini-3.5-flash-lite`'tır; başka bir model için `GEMINI_MODEL` ortam değişkenine model adı verilebilir.
+
+### Sorun giderme
+
+- **"Veritabanına bağlanılamadı" hatası:** LocalDB'nin kurulu ve çalışır olduğunu kontrol edin: `sqllocaldb info` komutu `MSSQLLocalDB` örneğini listelemelidir. Gerekirse `sqllocaldb start MSSQLLocalDB` ile başlatın.
+- **DevExpress paketleri bulunamıyor:** 2. adımdaki NuGet kaynağının eklendiğini `dotnet nuget list source` ile kontrol edin.
+- **Dışa aktarılan dosya kaydedilemiyor:** Aynı adlı dosya Excel'de ya da bir PDF okuyucuda açıksa kapatıp tekrar deneyin.
+
+## Kullanım
+
+| Sayfa | Yapılabilenler |
+| --- | --- |
+| Görevler | Görev ekleme, düzenleme, silme ve tamamlama; doğal dille görev ekleme; listeyi Excel'e ya da PDF'e aktarma |
+| Alışkanlıklar | Alışkanlık ekleme; "Bugün Yapıldı" işareti (listedeki kutuya tıklayarak da olur); seri takibi; Excel/PDF'e aktarma |
+| Plan | Takvimde plan öğesi ekleme, sürükleyip taşıma, boyutlandırma; "Günümü Planla" ile yapay zekadan gün planı alma |
+| Rapor | Haftalık özet; haftalar arasında gezinme; özeti Excel'e ya da PDF'e aktarma |
 
 ## Proje Durumu
 
-Proje geliştirme aşamasındadır.
+Yukarıda listelenen bütün özellikler tamamlanmıştır.

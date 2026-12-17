@@ -167,6 +167,20 @@ public partial class AliskanliklarControl : XtraUserControl
         Yenile(ozet.Id);
     }
 
+    /// <summary>
+    /// Listeyi ekranda görüldüğü haliyle (arama ve sıralama dahil) Excel'e ya da PDF'e aktarır.
+    /// </summary>
+    public void DisaAktar(DosyaBicimi bicim)
+    {
+        if (gridView.DataRowCount == 0)
+        {
+            Bilgi("Dışa aktarılacak alışkanlık yok.");
+            return;
+        }
+
+        DisaAktarma.Liste(FindForm(), gridControl, bicim, "Alışkanlıklar", $"Aliskanliklar_{DateTime.Today:yyyy-MM-dd}");
+    }
+
     private AliskanlikOzeti? SeciliOzetYoksaUyar()
     {
         var ozet = SeciliOzet;
@@ -226,8 +240,8 @@ public partial class AliskanliklarControl : XtraUserControl
             e.Appearance.ForeColor = Color.Gray;
             e.HighPriority = true;
 
-            // Öncelikli renk seçim rengini de ezer; seçili satırın arka planı korunur.
-            if (e.RowHandle == gridView.FocusedRowHandle)
+            // Öncelikli renk seçim rengini de ezer; seçili satırın arka planı korunur (yazdırırken değil).
+            if (e.RowHandle == gridView.FocusedRowHandle && !DisaAktarma.Yazdiriliyor)
                 e.Appearance.BackColor = gridView.PaintAppearance.FocusedRow.BackColor;
         }
     }
