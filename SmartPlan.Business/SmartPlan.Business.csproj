@@ -5,6 +5,10 @@
     <ProjectReference Include="..\SmartPlan.Entities\SmartPlan.Entities.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="SmartPlan.Tests" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>

@@ -31,6 +31,7 @@ SmartPlan AI, kullanıcıların günlük görev, alışkanlık ve zaman planlar�
 | `SmartPlan.DataAccess` | Veritabanı erişimi |
 | `SmartPlan.Business` | İş kuralları ve servisler |
 | `SmartPlan.UI` | Windows Forms arayüzü |
+| `SmartPlan.Tests` | İş katmanı için birim testleri (xUnit) |
 
 Bağımlılık yönü tek yönlüdür:
 
@@ -95,6 +96,16 @@ Anahtar yalnızca ortam değişkeninde tutulur, repoya eklenmez. Kullanılan mod
 - **"Veritabanına bağlanılamadı" hatası:** LocalDB'nin kurulu ve çalışır olduğunu kontrol edin: `sqllocaldb info` komutu `MSSQLLocalDB` örneğini listelemelidir. Gerekirse `sqllocaldb start MSSQLLocalDB` ile başlatın.
 - **DevExpress paketleri bulunamıyor:** 2. adımdaki NuGet kaynağının eklendiğini `dotnet nuget list source` ile kontrol edin.
 - **Dışa aktarılan dosya kaydedilemiyor:** Aynı adlı dosya Excel'de ya da bir PDF okuyucuda açıksa kapatıp tekrar deneyin.
+
+## Testler
+
+`SmartPlan.Tests` projesi iş katmanını (servisler, seri hesabı, yapay zeka yanıtlarının ayrıştırılması) xUnit ile test eder. Testler veritabanı, DevExpress ya da Gemini API anahtarı gerektirmez: veri erişimi bellekte çalışan sahte bir repository ile, yapay zeka çağrıları sahte bir istemciyle yapılır.
+
+Visual Studio'da **Test > Tüm Testleri Çalıştır** ile ya da komut satırından:
+
+```
+dotnet test SmartPlan.Tests
+```
 
 ## Kullanım
 
