@@ -96,7 +96,6 @@ partial class MainForm
         //
         btnGorevYeni.Caption = "Yeni Görev";
         btnGorevYeni.Id = 1;
-        btnGorevYeni.ImageOptions.ImageUri.Uri = "Add";
         btnGorevYeni.Name = "btnGorevYeni";
         btnGorevYeni.ItemClick += btnGorevYeni_ItemClick;
         //
@@ -104,7 +103,6 @@ partial class MainForm
         //
         btnGorevDuzenle.Caption = "Düzenle";
         btnGorevDuzenle.Id = 2;
-        btnGorevDuzenle.ImageOptions.ImageUri.Uri = "Edit";
         btnGorevDuzenle.Name = "btnGorevDuzenle";
         btnGorevDuzenle.ItemClick += btnGorevDuzenle_ItemClick;
         //
@@ -112,7 +110,6 @@ partial class MainForm
         //
         btnGorevSil.Caption = "Sil";
         btnGorevSil.Id = 3;
-        btnGorevSil.ImageOptions.ImageUri.Uri = "Delete";
         btnGorevSil.Name = "btnGorevSil";
         btnGorevSil.ItemClick += btnGorevSil_ItemClick;
         //
@@ -120,7 +117,6 @@ partial class MainForm
         //
         btnGorevTamamla.Caption = "Tamamla";
         btnGorevTamamla.Id = 4;
-        btnGorevTamamla.ImageOptions.ImageUri.Uri = "Apply";
         btnGorevTamamla.Name = "btnGorevTamamla";
         btnGorevTamamla.ItemClick += btnGorevTamamla_ItemClick;
         //
@@ -128,7 +124,6 @@ partial class MainForm
         //
         btnGorevYenile.Caption = "Yenile";
         btnGorevYenile.Id = 5;
-        btnGorevYenile.ImageOptions.ImageUri.Uri = "Refresh";
         btnGorevYenile.Name = "btnGorevYenile";
         btnGorevYenile.ItemClick += btnGorevYenile_ItemClick;
         //
@@ -136,7 +131,6 @@ partial class MainForm
         //
         btnAliskanlikYeni.Caption = "Yeni Alışkanlık";
         btnAliskanlikYeni.Id = 6;
-        btnAliskanlikYeni.ImageOptions.ImageUri.Uri = "Add";
         btnAliskanlikYeni.Name = "btnAliskanlikYeni";
         btnAliskanlikYeni.ItemClick += btnAliskanlikYeni_ItemClick;
         //
@@ -144,7 +138,6 @@ partial class MainForm
         //
         btnAliskanlikDuzenle.Caption = "Düzenle";
         btnAliskanlikDuzenle.Id = 7;
-        btnAliskanlikDuzenle.ImageOptions.ImageUri.Uri = "Edit";
         btnAliskanlikDuzenle.Name = "btnAliskanlikDuzenle";
         btnAliskanlikDuzenle.ItemClick += btnAliskanlikDuzenle_ItemClick;
         //
@@ -152,7 +145,6 @@ partial class MainForm
         //
         btnAliskanlikSil.Caption = "Sil";
         btnAliskanlikSil.Id = 8;
-        btnAliskanlikSil.ImageOptions.ImageUri.Uri = "Delete";
         btnAliskanlikSil.Name = "btnAliskanlikSil";
         btnAliskanlikSil.ItemClick += btnAliskanlikSil_ItemClick;
         //
@@ -160,7 +152,6 @@ partial class MainForm
         //
         btnAliskanlikIsaretle.Caption = "Bugün Yapıldı";
         btnAliskanlikIsaretle.Id = 9;
-        btnAliskanlikIsaretle.ImageOptions.ImageUri.Uri = "Apply";
         btnAliskanlikIsaretle.Name = "btnAliskanlikIsaretle";
         btnAliskanlikIsaretle.ItemClick += btnAliskanlikIsaretle_ItemClick;
         //
@@ -168,7 +159,6 @@ partial class MainForm
         //
         btnAliskanlikIsaretiKaldir.Caption = "İşareti Kaldır";
         btnAliskanlikIsaretiKaldir.Id = 10;
-        btnAliskanlikIsaretiKaldir.ImageOptions.ImageUri.Uri = "Undo";
         btnAliskanlikIsaretiKaldir.Name = "btnAliskanlikIsaretiKaldir";
         btnAliskanlikIsaretiKaldir.ItemClick += btnAliskanlikIsaretiKaldir_ItemClick;
         //
@@ -176,7 +166,6 @@ partial class MainForm
         //
         btnAliskanlikYenile.Caption = "Yenile";
         btnAliskanlikYenile.Id = 11;
-        btnAliskanlikYenile.ImageOptions.ImageUri.Uri = "Refresh";
         btnAliskanlikYenile.Name = "btnAliskanlikYenile";
         btnAliskanlikYenile.ItemClick += btnAliskanlikYenile_ItemClick;
         //
@@ -184,7 +173,6 @@ partial class MainForm
         //
         btnPlanYeni.Caption = "Yeni Plan";
         btnPlanYeni.Id = 12;
-        btnPlanYeni.ImageOptions.ImageUri.Uri = "Add";
         btnPlanYeni.Name = "btnPlanYeni";
         btnPlanYeni.ItemClick += btnPlanYeni_ItemClick;
         //
@@ -192,7 +180,6 @@ partial class MainForm
         //
         btnPlanDuzenle.Caption = "Düzenle";
         btnPlanDuzenle.Id = 13;
-        btnPlanDuzenle.ImageOptions.ImageUri.Uri = "Edit";
         btnPlanDuzenle.Name = "btnPlanDuzenle";
         btnPlanDuzenle.ItemClick += btnPlanDuzenle_ItemClick;
         //
@@ -200,7 +187,6 @@ partial class MainForm
         //
         btnPlanSil.Caption = "Sil";
         btnPlanSil.Id = 14;
-        btnPlanSil.ImageOptions.ImageUri.Uri = "Delete";
         btnPlanSil.Name = "btnPlanSil";
         btnPlanSil.ItemClick += btnPlanSil_ItemClick;
         //
@@ -208,7 +194,6 @@ partial class MainForm
         //
         btnPlanBugun.Caption = "Bugün";
         btnPlanBugun.Id = 15;
-        btnPlanBugun.ImageOptions.ImageUri.Uri = "Today";
         btnPlanBugun.Name = "btnPlanBugun";
         btnPlanBugun.ItemClick += btnPlanBugun_ItemClick;
         //
@@ -216,7 +201,6 @@ partial class MainForm
         //
         btnPlanGun.Caption = "Gün";
         btnPlanGun.Id = 16;
-        btnPlanGun.ImageOptions.ImageUri.Uri = "DayView";
         btnPlanGun.Name = "btnPlanGun";
         btnPlanGun.ItemClick += btnPlanGun_ItemClick;
         //
@@ -224,7 +208,6 @@ partial class MainForm
         //
         btnPlanHafta.Caption = "Hafta";
         btnPlanHafta.Id = 17;
-        btnPlanHafta.ImageOptions.ImageUri.Uri = "FullWeekView";
         btnPlanHafta.Name = "btnPlanHafta";
         btnPlanHafta.ItemClick += btnPlanHafta_ItemClick;
         //
@@ -232,7 +215,6 @@ partial class MainForm
         //
         btnPlanAy.Caption = "Ay";
         btnPlanAy.Id = 18;
-        btnPlanAy.ImageOptions.ImageUri.Uri = "MonthView";
         btnPlanAy.Name = "btnPlanAy";
         btnPlanAy.ItemClick += btnPlanAy_ItemClick;
         //
@@ -240,7 +222,6 @@ partial class MainForm
         //
         btnPlanYenile.Caption = "Yenile";
         btnPlanYenile.Id = 19;
-        btnPlanYenile.ImageOptions.ImageUri.Uri = "Refresh";
         btnPlanYenile.Name = "btnPlanYenile";
         btnPlanYenile.ItemClick += btnPlanYenile_ItemClick;
         //
@@ -248,7 +229,6 @@ partial class MainForm
         //
         btnPlanGunumuPlanla.Caption = "Günümü Planla";
         btnPlanGunumuPlanla.Id = 20;
-        btnPlanGunumuPlanla.ImageOptions.ImageUri.Uri = "Task";
         btnPlanGunumuPlanla.Name = "btnPlanGunumuPlanla";
         btnPlanGunumuPlanla.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
         btnPlanGunumuPlanla.Hint = "Takvimde seçili gün için açık görevlerinizden yapay zekayla plan önerisi alın.";
@@ -258,7 +238,6 @@ partial class MainForm
         //
         btnGorevDogalDil.Caption = "Doğal Dille Ekle";
         btnGorevDogalDil.Id = 21;
-        btnGorevDogalDil.ImageOptions.ImageUri.Uri = "AddItem";
         btnGorevDogalDil.Name = "btnGorevDogalDil";
         btnGorevDogalDil.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
         btnGorevDogalDil.Hint = "Görevi kendi cümlelerinizle yazın; yapay zeka başlık, tarih, öncelik ve süreyi doldursun.";
@@ -268,7 +247,6 @@ partial class MainForm
         //
         btnGorevExcel.Caption = "Excel'e Aktar";
         btnGorevExcel.Id = 22;
-        btnGorevExcel.ImageOptions.ImageUri.Uri = "ExportToXLSX";
         btnGorevExcel.Name = "btnGorevExcel";
         btnGorevExcel.Hint = "Görev listesini Excel dosyası olarak kaydedin.";
         btnGorevExcel.ItemClick += btnGorevExcel_ItemClick;
@@ -277,7 +255,6 @@ partial class MainForm
         //
         btnGorevPdf.Caption = "PDF'e Aktar";
         btnGorevPdf.Id = 23;
-        btnGorevPdf.ImageOptions.ImageUri.Uri = "ExportToPDF";
         btnGorevPdf.Name = "btnGorevPdf";
         btnGorevPdf.Hint = "Görev listesini PDF dosyası olarak kaydedin.";
         btnGorevPdf.ItemClick += btnGorevPdf_ItemClick;
@@ -286,7 +263,6 @@ partial class MainForm
         //
         btnAliskanlikExcel.Caption = "Excel'e Aktar";
         btnAliskanlikExcel.Id = 24;
-        btnAliskanlikExcel.ImageOptions.ImageUri.Uri = "ExportToXLSX";
         btnAliskanlikExcel.Name = "btnAliskanlikExcel";
         btnAliskanlikExcel.Hint = "Alışkanlık listesini Excel dosyası olarak kaydedin.";
         btnAliskanlikExcel.ItemClick += btnAliskanlikExcel_ItemClick;
@@ -295,7 +271,6 @@ partial class MainForm
         //
         btnAliskanlikPdf.Caption = "PDF'e Aktar";
         btnAliskanlikPdf.Id = 25;
-        btnAliskanlikPdf.ImageOptions.ImageUri.Uri = "ExportToPDF";
         btnAliskanlikPdf.Name = "btnAliskanlikPdf";
         btnAliskanlikPdf.Hint = "Alışkanlık listesini PDF dosyası olarak kaydedin.";
         btnAliskanlikPdf.ItemClick += btnAliskanlikPdf_ItemClick;
@@ -304,7 +279,6 @@ partial class MainForm
         //
         btnRaporOnceki.Caption = "Önceki Hafta";
         btnRaporOnceki.Id = 26;
-        btnRaporOnceki.ImageOptions.ImageUri.Uri = "Prev";
         btnRaporOnceki.Name = "btnRaporOnceki";
         btnRaporOnceki.ItemClick += btnRaporOnceki_ItemClick;
         //
@@ -312,7 +286,6 @@ partial class MainForm
         //
         btnRaporBuHafta.Caption = "Bu Hafta";
         btnRaporBuHafta.Id = 27;
-        btnRaporBuHafta.ImageOptions.ImageUri.Uri = "Today";
         btnRaporBuHafta.Name = "btnRaporBuHafta";
         btnRaporBuHafta.ItemClick += btnRaporBuHafta_ItemClick;
         //
@@ -320,7 +293,6 @@ partial class MainForm
         //
         btnRaporSonraki.Caption = "Sonraki Hafta";
         btnRaporSonraki.Id = 28;
-        btnRaporSonraki.ImageOptions.ImageUri.Uri = "Next";
         btnRaporSonraki.Name = "btnRaporSonraki";
         btnRaporSonraki.ItemClick += btnRaporSonraki_ItemClick;
         //
@@ -328,7 +300,6 @@ partial class MainForm
         //
         btnRaporYenile.Caption = "Yenile";
         btnRaporYenile.Id = 29;
-        btnRaporYenile.ImageOptions.ImageUri.Uri = "Refresh";
         btnRaporYenile.Name = "btnRaporYenile";
         btnRaporYenile.ItemClick += btnRaporYenile_ItemClick;
         //
@@ -336,7 +307,6 @@ partial class MainForm
         //
         btnRaporExcel.Caption = "Excel'e Aktar";
         btnRaporExcel.Id = 30;
-        btnRaporExcel.ImageOptions.ImageUri.Uri = "ExportToXLSX";
         btnRaporExcel.Name = "btnRaporExcel";
         btnRaporExcel.Hint = "Haftalık özeti Excel dosyası olarak kaydedin.";
         btnRaporExcel.ItemClick += btnRaporExcel_ItemClick;
@@ -345,7 +315,6 @@ partial class MainForm
         //
         btnRaporPdf.Caption = "PDF'e Aktar";
         btnRaporPdf.Id = 31;
-        btnRaporPdf.ImageOptions.ImageUri.Uri = "ExportToPDF";
         btnRaporPdf.Name = "btnRaporPdf";
         btnRaporPdf.Hint = "Haftalık özeti PDF dosyası olarak kaydedin.";
         btnRaporPdf.ItemClick += btnRaporPdf_ItemClick;

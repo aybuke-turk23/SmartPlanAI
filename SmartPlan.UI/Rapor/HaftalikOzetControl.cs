@@ -31,13 +31,44 @@ public partial class HaftalikOzetControl : XtraUserControl
     private GridColumn _colIlerleme = null!;
     private GridColumn _colOran = null!;
     private GridColumn _colSeri = null!;
+    private GridColumn _colSonTarih = null!;
 
     public HaftalikOzetControl()
     {
         InitializeComponent();
         GorevSutunlariniOlustur();
         AliskanlikSutunlariniOlustur();
+        GorunumuHazirla();
     }
+
+    private void GorunumuHazirla()
+    {
+        kartTamamlanan.Ikon = Gorunum.Ikon("icon builder/actions_checkcircled");
+        kartAcik.Ikon = Gorunum.Ikon("outlook inspired/task");
+        kartKacirilan.Ikon = Gorunum.Ikon("icon builder/actions_flag");
+        kartEklenen.Ikon = Gorunum.Ikon("icon builder/actions_addcircled");
+        kartPlan.Ikon = Gorunum.Ikon("icon builder/actions_clock");
+        kartAliskanlik.Ikon = Gorunum.Ikon("icon builder/actions_rating");
+
+        Gorunum.Izgara(viewGorevler, "Bu hafta tamamlanan ya da son tarihi bu hafta olan görev yok.");
+        Gorunum.Izgara(viewAliskanliklar, "Takip edilen alışkanlık yok.");
+
+        foreach (var view in new[] { viewGorevler, viewAliskanliklar })
+            view.FocusRectStyle = DrawFocusRectStyle.None;
+
+        viewAliskanliklar.CustomDrawCell += viewAliskanliklar_CustomDrawCell;
+        viewGorevler.RowCellStyle += viewGorevler_RowCellStyle;
+
+        // Izgaralar kartların altında ezilmesin: alan yetmezse sayfa kaydırılır.
+        foreach (var (oge, yukseklik) in new[] { (lciGorevler, 200), (lciAliskanliklar, 200) })
+        {
+            oge.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
+            oge.MinSize = new Size(200, yukseklik);
+            oge.MaxSize = Size.Empty;
+        }
+
+        foreach (var view in new[] { viewGorevler, viewAliskanliklar })
+            view.RowHeight = 30;    }
 
     private static DateOnly BuHaftaninBasi => Business.Helpers.SeriHesaplayici.HaftaBasi(DateOnly.FromDateTime(DateTime.Today));
 
@@ -106,12 +137,13 @@ public partial class HaftalikOzetControl : XtraUserControl
         var buHafta = ozet.HaftaBasi == BuHaftaninBasi;
         lblBaslik.Text = "Haftalık Özet: " + AralikMetni(ozet) + (buHafta ? " (bu hafta)" : string.Empty);
 
-        lblTamamlanan.Text = Kart(ozet.TamamlananGorev.ToString(), "Tamamlanan görev");
-        lblAcik.Text = Kart(ozet.AcikGorev.ToString(), "Son tarihi bu hafta, açık");
-        lblKacirilan.Text = Kart(ozet.KacirilanGorev.ToString(), "Kaçırılan görev", ozet.KacirilanGorev > 0 ? "Firebrick" : null);
-        lblEklenen.Text = Kart(ozet.EklenenGorev.ToString(), "Yeni eklenen görev");
-        lblPlan.Text = Kart(SureMetni(ozet.PlanlananDakika), $"Takvimde ({ozet.PlanOgesiSayisi} öğe)");
-        lblAliskanlik.Text = Kart(OranMetni(ozet.AliskanlikBasariOrani), "Alışkanlık hedefi");
+        Kart(kartTamamlanan, ozet.TamamlananGorev.ToString(), "Tamamlanan görev", Gorunum.BasariRenk);
+        Kart(kartAcik, ozet.AcikGorev.ToString(), "Son tarihi bu hafta, açık", Gorunum.VurguRenk);
+        Kart(kartKacirilan, ozet.KacirilanGorev.ToString(), "Kaçırılan görev",
+            ozet.KacirilanGorev > 0 ? Gorunum.KritikRenk : Gorunum.SolukRenk, vurgulu: ozet.KacirilanGorev > 0);
+        Kart(kartEklenen, ozet.EklenenGorev.ToString(), "Yeni eklenen görev", Gorunum.VurguRenk);
+        Kart(kartPlan, SureMetni(ozet.PlanlananDakika), $"Takvimde planlı ({ozet.PlanOgesiSayisi} öğe)", Gorunum.UyariRenk);
+        Kart(kartAliskanlik, OranMetni(ozet.AliskanlikBasariOrani), "Alışkanlık hedefine ulaşma", Gorunum.BasariRenk);
 
         grupGorevler.Text = $"Haftanın Görevleri ({ozet.Gorevler.Count}): bu hafta tamamlanan ya da son tarihi bu hafta olan";
         grupAliskanliklar.Text = $"Alışkanlıklar ({ozet.Aliskanliklar.Count})";
@@ -126,14 +158,12 @@ public partial class HaftalikOzetControl : XtraUserControl
         gridAliskanliklar.DataSource = ozet.Aliskanliklar;
     }
 
-    private static string Kart(string deger, string aciklama, string? renk = null)
+    private static void Kart(OzetKarti kart, string deger, string aciklama, Color vurgu, bool vurgulu = false)
     {
-        var sayi = $"<size=+9><b>{deger}</b></size>";
-
-        if (renk is not null)
-            sayi = $"<color={renk}>{sayi}</color>";
-
-        return $"{sayi}<br>{aciklama}";
+        kart.Deger = deger;
+        kart.Aciklama = aciklama;
+        kart.Vurgu = vurgu;
+        kart.DegerVurgulu = vurgulu;
     }
 
     private static string AralikMetni(HaftalikOzet ozet)
@@ -160,11 +190,16 @@ public partial class HaftalikOzetControl : XtraUserControl
 
     private void GorevSutunlariniOlustur()
     {
-        Sutun(viewGorevler, nameof(HaftalikGorevSatiri.Baslik), "Başlık", 260);
+        var baslik = Sutun(viewGorevler, nameof(HaftalikGorevSatiri.Baslik), "Başlık", 260);
+        baslik.AppearanceCell.FontStyleDelta = FontStyle.Bold;
+        baslik.AppearanceCell.Options.UseFont = true;
         Sutun(viewGorevler, nameof(HaftalikGorevSatiri.Kategori), "Kategori", 110);
-        Sutun(viewGorevler, nameof(HaftalikGorevSatiri.Oncelik), "Öncelik", 80).ColumnEdit = EnumDuzenleyicisi(gridGorevler, EnumMetinleri.Oncelikler);
-        Sutun(viewGorevler, nameof(HaftalikGorevSatiri.Durum), "Durum", 100).ColumnEdit = EnumDuzenleyicisi(gridGorevler, EnumMetinleri.GorevDurumlari);
-        TarihSutunu(Sutun(viewGorevler, nameof(HaftalikGorevSatiri.SonTarih), "Son Tarih", 120));
+        Sutun(viewGorevler, nameof(HaftalikGorevSatiri.Oncelik), "Öncelik", 80).ColumnEdit =
+            EnumDuzenleyicisi(gridGorevler, EnumMetinleri.Oncelikler, EnumMetinleri.OncelikIkonlari);
+        Sutun(viewGorevler, nameof(HaftalikGorevSatiri.Durum), "Durum", 100).ColumnEdit =
+            EnumDuzenleyicisi(gridGorevler, EnumMetinleri.GorevDurumlari, EnumMetinleri.GorevDurumuIkonlari);
+        _colSonTarih = Sutun(viewGorevler, nameof(HaftalikGorevSatiri.SonTarih), "Son Tarih", 120);
+        TarihSutunu(_colSonTarih);
         TarihSutunu(Sutun(viewGorevler, nameof(HaftalikGorevSatiri.TamamlanmaTarihi), "Tamamlanma", 120));
     }
 
@@ -172,7 +207,7 @@ public partial class HaftalikOzetControl : XtraUserControl
     {
         Sutun(viewAliskanliklar, nameof(HaftalikAliskanlikSatiri.Ad), "Alışkanlık", 200);
         Sutun(viewAliskanliklar, nameof(HaftalikAliskanlikSatiri.Siklik), "Sıklık", 75).ColumnEdit =
-            EnumDuzenleyicisi(gridAliskanliklar, EnumMetinleri.Sikliklar);
+            EnumDuzenleyicisi(gridAliskanliklar, EnumMetinleri.Sikliklar, null);
 
         for (var i = 0; i < 7; i++)
         {
@@ -209,11 +244,12 @@ public partial class HaftalikOzetControl : XtraUserControl
         sutun.DisplayFormat.FormatString = "dd.MM.yyyy HH:mm";
     }
 
-    private static RepositoryItemImageComboBox EnumDuzenleyicisi<T>(DevExpress.XtraGrid.GridControl grid, IReadOnlyDictionary<T, string> metinler)
+    private static RepositoryItemImageComboBox EnumDuzenleyicisi<T>(DevExpress.XtraGrid.GridControl grid, IReadOnlyDictionary<T, string> metinler,
+        IReadOnlyDictionary<T, string>? ikonlar)
         where T : struct, Enum
     {
         var duzenleyici = new RepositoryItemImageComboBox();
-        EnumMetinleri.Doldur(duzenleyici, metinler);
+        EnumMetinleri.Doldur(duzenleyici, metinler, ikonlar);
         grid.RepositoryItems.Add(duzenleyici);
         return duzenleyici;
     }
@@ -263,24 +299,87 @@ public partial class HaftalikOzetControl : XtraUserControl
     }
 
     /// <summary>
-    /// Kaçırılan görevler kırmızı, kapanmış görevler gri görünür.
+    /// Kapanmış görevler soluk görünür; kaçırılan görevlerde son tarih hücresi kırmızı ve kalındır
+    /// (<see cref="viewGorevler_RowCellStyle"/>).
     /// </summary>
     private void viewGorevler_RowStyle(object sender, RowStyleEventArgs e)
     {
-        if (viewGorevler.GetRow(e.RowHandle) is not HaftalikGorevSatiri satir)
+        if (viewGorevler.GetRow(e.RowHandle) is not HaftalikGorevSatiri { Durum: GorevDurumu.Tamamlandi or GorevDurumu.IptalEdildi })
             return;
 
-        if (satir.Kacirildi)
-            e.Appearance.ForeColor = Color.Firebrick;
-        else if (satir.Durum is GorevDurumu.Tamamlandi or GorevDurumu.IptalEdildi)
-            e.Appearance.ForeColor = Color.Gray;
-        else
-            return;
-
+        e.Appearance.ForeColor = Gorunum.SolukRenk;
         e.HighPriority = true;
 
         // Yazdırırken (PDF) seçili satır vurgulanmaz.
         if (e.RowHandle == viewGorevler.FocusedRowHandle && !DisaAktarma.Yazdiriliyor)
             e.Appearance.BackColor = viewGorevler.PaintAppearance.FocusedRow.BackColor;
+    }
+
+    /// <summary>
+    /// Ekranda gün hücreleri yuvarlak işaretlerle (yapıldı: dolu yeşil, yapılmadı: boş daire),
+    /// başarı oranı da küçük bir ilerleme çubuğuyla çizilir. Dışa aktarmada hücrelerin metni (X, –, %) kullanılır.
+    /// </summary>
+    private void viewAliskanliklar_CustomDrawCell(object sender, RowCellCustomDrawEventArgs e)
+    {
+        if (DisaAktarma.Yazdiriliyor)
+            return;
+
+        // DirectX çiziminde yalnızca GraphicsCache yöntemleri çalışır; Graphics'e doğrudan çizilmez.
+        var cache = e.Cache;
+        var olcek = DeviceDpi / 96f;
+
+        if (Array.IndexOf(_gunSutunlari, e.Column) >= 0)
+        {
+            var deger = e.CellValue as string;
+
+            if (string.IsNullOrEmpty(deger))
+                return;
+
+            cache.FillRectangle(e.Appearance.GetBackBrush(cache), e.Bounds);
+
+            var cap = (int)(18 * olcek);
+            var daire = new Rectangle(e.Bounds.X + (e.Bounds.Width - cap) / 2, e.Bounds.Y + (e.Bounds.Height - cap) / 2, cap, cap);
+
+            if (deger == YapildiIsareti)
+            {
+                cache.FillEllipse(daire.X, daire.Y, daire.Width, daire.Height, Gorunum.BasariRenk);
+                var tik = cache.GetPen(Color.White, Math.Max(2, (int)(2 * olcek)));
+                cache.DrawLine(tik, new Point(daire.X + cap * 28 / 100, daire.Y + cap * 52 / 100), new Point(daire.X + cap * 44 / 100, daire.Y + cap * 68 / 100));
+                cache.DrawLine(tik, new Point(daire.X + cap * 44 / 100, daire.Y + cap * 68 / 100), new Point(daire.X + cap * 73 / 100, daire.Y + cap * 36 / 100));
+            }
+            else
+            {
+                cache.DrawEllipse(cache.GetPen(Color.FromArgb(150, Gorunum.SolukRenk), Math.Max(1, (int)(1.5f * olcek))), Rectangle.Inflate(daire, -1, -1));
+            }
+
+            e.Handled = true;
+        }
+        else if (e.Column == _colOran && e.CellValue is double oran)
+        {
+            cache.FillRectangle(e.Appearance.GetBackBrush(cache), e.Bounds);
+
+            var renk = oran >= 0.8 ? Gorunum.BasariRenk : oran >= 0.5 ? Gorunum.UyariRenk : Gorunum.KritikRenk;
+            var icAlan = Rectangle.Inflate(e.Bounds, -(int)(8 * olcek), 0);
+            var metinGenisligi = (int)(40 * olcek);
+            var cubukYuksekligi = (int)(6 * olcek);
+            var cubuk = new Rectangle(icAlan.X, icAlan.Y + (icAlan.Height - cubukYuksekligi) / 2,
+                Math.Max(0, icAlan.Width - metinGenisligi), cubukYuksekligi);
+
+            cache.FillRectangle(Color.FromArgb(45, Gorunum.SolukRenk), cubuk);
+            cache.FillRectangle(renk, cubuk with { Width = (int)(cubuk.Width * Math.Clamp(oran, 0, 1)) });
+
+            var metin = new Rectangle(cubuk.Right, icAlan.Y, metinGenisligi, icAlan.Height);
+            e.Appearance.DrawString(cache, e.DisplayText, metin, new StringFormat { Alignment = StringAlignment.Far, LineAlignment = StringAlignment.Center });
+            e.Handled = true;
+        }
+    }
+
+    private void viewGorevler_RowCellStyle(object sender, RowCellStyleEventArgs e)
+    {
+        if (e.Column == _colSonTarih && viewGorevler.GetRow(e.RowHandle) is HaftalikGorevSatiri { Kacirildi: true })
+        {
+            e.Appearance.ForeColor = Gorunum.KritikRenk;
+            e.Appearance.FontStyleDelta = FontStyle.Bold;
+        }
     }
 }

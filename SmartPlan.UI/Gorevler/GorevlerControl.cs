@@ -17,11 +17,22 @@ public partial class GorevlerControl : XtraUserControl
     {
         InitializeComponent();
 
-        colOncelik.ColumnEdit = EnumDuzenleyicisi(EnumMetinleri.Oncelikler);
-        colDurum.ColumnEdit = EnumDuzenleyicisi(EnumMetinleri.GorevDurumlari);
+        colOncelik.ColumnEdit = EnumDuzenleyicisi(EnumMetinleri.Oncelikler, EnumMetinleri.OncelikIkonlari);
+        colDurum.ColumnEdit = EnumDuzenleyicisi(EnumMetinleri.GorevDurumlari, EnumMetinleri.GorevDurumuIkonlari);
+
+        Gorunum.Izgara(gridView, "Henüz görev yok.\n\"Yeni Görev\" ya da \"Doğal Dille Ekle\" ile ilk görevinizi ekleyin.");
+        gridView.FocusRectStyle = DrawFocusRectStyle.None;
+        gridView.RowCellStyle += gridView_RowCellStyle;
+        colBaslik.AppearanceCell.FontStyleDelta = FontStyle.Bold;
+        colBaslik.AppearanceCell.Options.UseFont = true;
     }
 
     private Gorev? SeciliGorev => gridView.GetFocusedRow() as Gorev;
+
+    /// <summary>
+    /// Liste veritabanından her yeniden yüklendiğinde (ekleme, düzenleme, işaretleme sonrası) tetiklenir.
+    /// </summary>
+    public event EventHandler? Yenilendi;
 
     /// <summary>
     /// Listeyi veritabanından yeniden yükler. Verilen Id'ye (yoksa seçili satıra) odaklanır.
@@ -42,6 +53,8 @@ public partial class GorevlerControl : XtraUserControl
             if (satir >= 0)
                 gridView.FocusedRowHandle = satir;
         }
+
+        Yenilendi?.Invoke(this, EventArgs.Empty);
     }
 
     public void Yeni()
@@ -154,11 +167,11 @@ public partial class GorevlerControl : XtraUserControl
         return gorev;
     }
 
-    private RepositoryItemImageComboBox EnumDuzenleyicisi<T>(IReadOnlyDictionary<T, string> metinler)
+    private RepositoryItemImageComboBox EnumDuzenleyicisi<T>(IReadOnlyDictionary<T, string> metinler, IReadOnlyDictionary<T, string> ikonlar)
         where T : struct, Enum
     {
         var duzenleyici = new RepositoryItemImageComboBox();
-        EnumMetinleri.Doldur(duzenleyici, metinler);
+        EnumMetinleri.Doldur(duzenleyici, metinler, ikonlar);
         gridControl.RepositoryItems.Add(duzenleyici);
         return duzenleyici;
     }
@@ -172,27 +185,35 @@ public partial class GorevlerControl : XtraUserControl
     }
 
     /// <summary>
-    /// Kapanmış görevler gri ve üstü çizili, son tarihi geçmiş açık görevler kırmızı görünür.
+    /// Kapanmış görevler soluk ve üstü çizili görünür.
     /// </summary>
     private void gridView_RowStyle(object sender, RowStyleEventArgs e)
     {
-        if (gridView.GetRow(e.RowHandle) is not Gorev gorev)
+        if (gridView.GetRow(e.RowHandle) is not Gorev { Durum: GorevDurumu.Tamamlandi or GorevDurumu.IptalEdildi })
             return;
 
-        if (gorev.Durum is GorevDurumu.Tamamlandi or GorevDurumu.IptalEdildi)
-        {
-            e.Appearance.ForeColor = Color.Gray;
-            e.Appearance.FontStyleDelta = FontStyle.Strikeout;
-            e.HighPriority = true;
-        }
-        else if (gorev.SonTarih < DateTime.Now)
-        {
-            e.Appearance.ForeColor = Color.Firebrick;
-            e.HighPriority = true;
-        }
+        e.Appearance.ForeColor = Gorunum.SolukRenk;
+        e.Appearance.FontStyleDelta = FontStyle.Strikeout;
+        e.HighPriority = true;
 
         // Öncelikli renk seçim rengini de ezer; seçili satırın arka planı korunur (yazdırırken değil).
-        if (e.HighPriority && e.RowHandle == gridView.FocusedRowHandle && !DisaAktarma.Yazdiriliyor)
+        if (e.RowHandle == gridView.FocusedRowHandle && !DisaAktarma.Yazdiriliyor)
             e.Appearance.BackColor = gridView.PaintAppearance.FocusedRow.BackColor;
+    }
+
+    /// <summary>
+    /// Son tarihi geçmiş açık görevlerde yalnızca son tarih hücresi kırmızı ve kalın yazılır;
+    /// satırın tamamını boyamaktan daha sakin, ama yine hemen göze çarpar.
+    /// </summary>
+    private void gridView_RowCellStyle(object sender, RowCellStyleEventArgs e)
+    {
+        if (e.Column != colSonTarih || gridView.GetRow(e.RowHandle) is not Gorev gorev)
+            return;
+
+        if (gorev.Durum is GorevDurumu.Yapilacak or GorevDurumu.DevamEdiyor && gorev.SonTarih < DateTime.Now)
+        {
+            e.Appearance.ForeColor = Gorunum.KritikRenk;
+            e.Appearance.FontStyleDelta = FontStyle.Bold;
+        }
     }
 }

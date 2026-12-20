@@ -34,8 +34,41 @@ public partial class PlanControl : XtraUserControl
         schedulerControl.OptionsCustomization.AllowInplaceEditor = UsedAppointmentType.None;
         schedulerControl.DayView.TopRowTime = TimeSpan.FromHours(8);
         schedulerControl.FullWeekView.TopRowTime = TimeSpan.FromHours(8);
+        schedulerControl.AppointmentViewInfoCustomizing += schedulerControl_AppointmentViewInfoCustomizing;
+
+        // Plan öğelerinde gün boyu etkinlik yoktur; o şerit takvimde boş yer kaplamasın.
+        schedulerControl.DayView.ShowAllDayArea = false;
+        schedulerControl.FullWeekView.ShowAllDayArea = false;
     }
 
+    /// <summary>
+    /// Takvim öğeleri bağlı oldukları görevin önceliğine göre renklenir (acil kırmızı, yüksek turuncu,
+    /// orta mavi, düşük yeşil); kapanmış görevler soluk, görevsiz öğeler (mola, toplantı) nötr görünür.
+    /// Renkler temadan alınıp açık bir tonla zemine karıştırılır; metin her zaman okunur kalır.
+    /// </summary>
+    private void schedulerControl_AppointmentViewInfoCustomizing(object sender, AppointmentViewInfoCustomizingEventArgs e)
+    {
+        if (e.ViewInfo.Appointment.GetSourceObject(schedulerDataStorage) is not PlanOgesi oge)
+            return;
+
+        var renk = oge.Gorev switch
+        {
+            null => Gorunum.SolukRenk,
+            { Durum: Entities.Enums.GorevDurumu.Tamamlandi or Entities.Enums.GorevDurumu.IptalEdildi } => Gorunum.SolukRenk,
+            { Oncelik: Entities.Enums.Oncelik.Acil } => Gorunum.KritikRenk,
+            { Oncelik: Entities.Enums.Oncelik.Yuksek } => Gorunum.UyariRenk,
+            { Oncelik: Entities.Enums.Oncelik.Orta } => Gorunum.VurguRenk,
+            _ => Gorunum.BasariRenk,
+        };
+
+        var zemin = DevExpress.LookAndFeel.LookAndFeelHelper.GetSystemColor(DevExpress.LookAndFeel.UserLookAndFeel.Default, SystemColors.Window);
+        var oran = oge.Gorev is null ? 0.16 : 0.26;
+        e.ViewInfo.Appearance.BackColor = Color.FromArgb(
+            (int)(zemin.R + (renk.R - zemin.R) * oran),
+            (int)(zemin.G + (renk.G - zemin.G) * oran),
+            (int)(zemin.B + (renk.B - zemin.B) * oran));
+        e.ViewInfo.Appearance.BorderColor = renk;
+    }
     private PlanOgesi? SeciliOge =>
         schedulerControl.SelectedAppointments.Count > 0
             ? schedulerControl.SelectedAppointments[0].GetSourceObject(schedulerDataStorage) as PlanOgesi

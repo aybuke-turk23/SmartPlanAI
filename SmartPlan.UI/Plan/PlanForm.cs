@@ -23,6 +23,7 @@ public partial class PlanForm : XtraForm
     public PlanForm(PlanOgesi? oge = null, DateTime? baslangic = null, DateTime? bitis = null)
     {
         InitializeComponent();
+        Gorunum.Diyalog(this, btnKaydet);
 
         _duzenlenen = oge;
         Text = oge is null ? "Yeni Plan" : "Planı Düzenle";

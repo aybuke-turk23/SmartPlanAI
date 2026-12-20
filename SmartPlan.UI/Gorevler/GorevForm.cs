@@ -24,12 +24,13 @@ public partial class GorevForm : XtraForm
     public GorevForm(Gorev? gorev = null)
     {
         InitializeComponent();
+        Gorunum.Diyalog(this, btnKaydet);
 
         _duzenlenen = gorev;
         Text = gorev is null || gorev.Id == 0 ? "Yeni Görev" : "Görevi Düzenle";
 
-        EnumMetinleri.Doldur(cmbOncelik.Properties, EnumMetinleri.Oncelikler);
-        EnumMetinleri.Doldur(cmbDurum.Properties, EnumMetinleri.GorevDurumlari);
+        EnumMetinleri.Doldur(cmbOncelik.Properties, EnumMetinleri.Oncelikler, EnumMetinleri.OncelikIkonlari);
+        EnumMetinleri.Doldur(cmbDurum.Properties, EnumMetinleri.GorevDurumlari, EnumMetinleri.GorevDurumuIkonlari);
 
         dateSonTarih.Properties.MaskSettings.Set("mask", TarihBicimi);
         dateSonTarih.Properties.UseMaskAsDisplayFormat = true;

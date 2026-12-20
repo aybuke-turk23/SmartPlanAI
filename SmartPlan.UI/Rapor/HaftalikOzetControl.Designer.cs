@@ -30,12 +30,12 @@ partial class HaftalikOzetControl
     {
         layoutControl = new DevExpress.XtraLayout.LayoutControl();
         lblBaslik = new DevExpress.XtraEditors.LabelControl();
-        lblTamamlanan = new DevExpress.XtraEditors.LabelControl();
-        lblAcik = new DevExpress.XtraEditors.LabelControl();
-        lblKacirilan = new DevExpress.XtraEditors.LabelControl();
-        lblEklenen = new DevExpress.XtraEditors.LabelControl();
-        lblPlan = new DevExpress.XtraEditors.LabelControl();
-        lblAliskanlik = new DevExpress.XtraEditors.LabelControl();
+        kartTamamlanan = new SmartPlan.UI.Yardimcilar.OzetKarti();
+        kartAcik = new SmartPlan.UI.Yardimcilar.OzetKarti();
+        kartKacirilan = new SmartPlan.UI.Yardimcilar.OzetKarti();
+        kartEklenen = new SmartPlan.UI.Yardimcilar.OzetKarti();
+        kartPlan = new SmartPlan.UI.Yardimcilar.OzetKarti();
+        kartAliskanlik = new SmartPlan.UI.Yardimcilar.OzetKarti();
         gridGorevler = new DevExpress.XtraGrid.GridControl();
         viewGorevler = new DevExpress.XtraGrid.Views.Grid.GridView();
         gridAliskanliklar = new DevExpress.XtraGrid.GridControl();
@@ -75,12 +75,12 @@ partial class HaftalikOzetControl
         // layoutControl
         //
         layoutControl.Controls.Add(lblBaslik);
-        layoutControl.Controls.Add(lblTamamlanan);
-        layoutControl.Controls.Add(lblAcik);
-        layoutControl.Controls.Add(lblKacirilan);
-        layoutControl.Controls.Add(lblEklenen);
-        layoutControl.Controls.Add(lblPlan);
-        layoutControl.Controls.Add(lblAliskanlik);
+        layoutControl.Controls.Add(kartTamamlanan);
+        layoutControl.Controls.Add(kartAcik);
+        layoutControl.Controls.Add(kartKacirilan);
+        layoutControl.Controls.Add(kartEklenen);
+        layoutControl.Controls.Add(kartPlan);
+        layoutControl.Controls.Add(kartAliskanlik);
         layoutControl.Controls.Add(gridGorevler);
         layoutControl.Controls.Add(gridAliskanliklar);
         layoutControl.Dock = DockStyle.Fill;
@@ -100,101 +100,47 @@ partial class HaftalikOzetControl
         lblBaslik.StyleController = layoutControl;
         lblBaslik.TabIndex = 0;
         //
-        // lblTamamlanan
+        // kartTamamlanan
         //
-        lblTamamlanan.AllowHtmlString = true;
-        lblTamamlanan.Appearance.Options.UseTextOptions = true;
-        lblTamamlanan.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-        lblTamamlanan.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
-        lblTamamlanan.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-        lblTamamlanan.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-        lblTamamlanan.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
-        lblTamamlanan.Location = new Point(12, 41);
-        lblTamamlanan.Name = "lblTamamlanan";
-        lblTamamlanan.Padding = new Padding(4, 8, 4, 8);
-        lblTamamlanan.Size = new Size(142, 66);
-        lblTamamlanan.StyleController = layoutControl;
-        lblTamamlanan.TabIndex = 1;
+        kartTamamlanan.Location = new Point(12, 41);
+        kartTamamlanan.Name = "kartTamamlanan";
+        kartTamamlanan.Size = new Size(142, 92);
+        kartTamamlanan.TabIndex = 1;
         //
-        // lblAcik
+        // kartAcik
         //
-        lblAcik.AllowHtmlString = true;
-        lblAcik.Appearance.Options.UseTextOptions = true;
-        lblAcik.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-        lblAcik.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
-        lblAcik.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-        lblAcik.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-        lblAcik.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
-        lblAcik.Location = new Point(158, 41);
-        lblAcik.Name = "lblAcik";
-        lblAcik.Padding = new Padding(4, 8, 4, 8);
-        lblAcik.Size = new Size(142, 66);
-        lblAcik.StyleController = layoutControl;
-        lblAcik.TabIndex = 2;
+        kartAcik.Location = new Point(158, 41);
+        kartAcik.Name = "kartAcik";
+        kartAcik.Size = new Size(142, 92);
+        kartAcik.TabIndex = 2;
         //
-        // lblKacirilan
+        // kartKacirilan
         //
-        lblKacirilan.AllowHtmlString = true;
-        lblKacirilan.Appearance.Options.UseTextOptions = true;
-        lblKacirilan.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-        lblKacirilan.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
-        lblKacirilan.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-        lblKacirilan.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-        lblKacirilan.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
-        lblKacirilan.Location = new Point(304, 41);
-        lblKacirilan.Name = "lblKacirilan";
-        lblKacirilan.Padding = new Padding(4, 8, 4, 8);
-        lblKacirilan.Size = new Size(142, 66);
-        lblKacirilan.StyleController = layoutControl;
-        lblKacirilan.TabIndex = 3;
+        kartKacirilan.Location = new Point(304, 41);
+        kartKacirilan.Name = "kartKacirilan";
+        kartKacirilan.Size = new Size(142, 92);
+        kartKacirilan.TabIndex = 3;
         //
-        // lblEklenen
+        // kartEklenen
         //
-        lblEklenen.AllowHtmlString = true;
-        lblEklenen.Appearance.Options.UseTextOptions = true;
-        lblEklenen.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-        lblEklenen.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
-        lblEklenen.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-        lblEklenen.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-        lblEklenen.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
-        lblEklenen.Location = new Point(450, 41);
-        lblEklenen.Name = "lblEklenen";
-        lblEklenen.Padding = new Padding(4, 8, 4, 8);
-        lblEklenen.Size = new Size(142, 66);
-        lblEklenen.StyleController = layoutControl;
-        lblEklenen.TabIndex = 4;
+        kartEklenen.Location = new Point(450, 41);
+        kartEklenen.Name = "kartEklenen";
+        kartEklenen.Size = new Size(142, 92);
+        kartEklenen.TabIndex = 4;
         //
-        // lblPlan
+        // kartPlan
         //
-        lblPlan.AllowHtmlString = true;
-        lblPlan.Appearance.Options.UseTextOptions = true;
-        lblPlan.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-        lblPlan.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
-        lblPlan.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-        lblPlan.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-        lblPlan.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
-        lblPlan.Location = new Point(596, 41);
-        lblPlan.Name = "lblPlan";
-        lblPlan.Padding = new Padding(4, 8, 4, 8);
-        lblPlan.Size = new Size(142, 66);
-        lblPlan.StyleController = layoutControl;
-        lblPlan.TabIndex = 5;
+        kartPlan.Location = new Point(596, 41);
+        kartPlan.Name = "kartPlan";
+        kartPlan.Size = new Size(142, 92);
+        kartPlan.TabIndex = 5;
         //
-        // lblAliskanlik
+        // kartAliskanlik
         //
-        lblAliskanlik.AllowHtmlString = true;
-        lblAliskanlik.Appearance.Options.UseTextOptions = true;
-        lblAliskanlik.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-        lblAliskanlik.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
-        lblAliskanlik.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
-        lblAliskanlik.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-        lblAliskanlik.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
-        lblAliskanlik.Location = new Point(742, 41);
-        lblAliskanlik.Name = "lblAliskanlik";
-        lblAliskanlik.Padding = new Padding(4, 8, 4, 8);
-        lblAliskanlik.Size = new Size(146, 66);
-        lblAliskanlik.StyleController = layoutControl;
-        lblAliskanlik.TabIndex = 6;
+        kartAliskanlik.Location = new Point(742, 41);
+        kartAliskanlik.Name = "kartAliskanlik";
+        kartAliskanlik.Size = new Size(146, 92);
+        kartAliskanlik.TabIndex = 6;
         //
         // gridGorevler
         //
@@ -254,67 +200,67 @@ partial class HaftalikOzetControl
         //
         // lciTamamlanan
         //
-        lciTamamlanan.Control = lblTamamlanan;
+        lciTamamlanan.Control = kartTamamlanan;
         lciTamamlanan.Location = new Point(0, 29);
-        lciTamamlanan.MaxSize = new Size(0, 70);
-        lciTamamlanan.MinSize = new Size(60, 70);
+        lciTamamlanan.MaxSize = new Size(0, 76);
+        lciTamamlanan.MinSize = new Size(60, 76);
         lciTamamlanan.Name = "lciTamamlanan";
-        lciTamamlanan.Size = new Size(146, 70);
+        lciTamamlanan.Size = new Size(146, 76);
         lciTamamlanan.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
         lciTamamlanan.TextVisible = false;
         //
         // lciAcik
         //
-        lciAcik.Control = lblAcik;
+        lciAcik.Control = kartAcik;
         lciAcik.Location = new Point(146, 29);
-        lciAcik.MaxSize = new Size(0, 70);
-        lciAcik.MinSize = new Size(60, 70);
+        lciAcik.MaxSize = new Size(0, 76);
+        lciAcik.MinSize = new Size(60, 76);
         lciAcik.Name = "lciAcik";
-        lciAcik.Size = new Size(146, 70);
+        lciAcik.Size = new Size(146, 76);
         lciAcik.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
         lciAcik.TextVisible = false;
         //
         // lciKacirilan
         //
-        lciKacirilan.Control = lblKacirilan;
+        lciKacirilan.Control = kartKacirilan;
         lciKacirilan.Location = new Point(292, 29);
-        lciKacirilan.MaxSize = new Size(0, 70);
-        lciKacirilan.MinSize = new Size(60, 70);
+        lciKacirilan.MaxSize = new Size(0, 76);
+        lciKacirilan.MinSize = new Size(60, 76);
         lciKacirilan.Name = "lciKacirilan";
-        lciKacirilan.Size = new Size(146, 70);
+        lciKacirilan.Size = new Size(146, 76);
         lciKacirilan.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
         lciKacirilan.TextVisible = false;
         //
         // lciEklenen
         //
-        lciEklenen.Control = lblEklenen;
+        lciEklenen.Control = kartEklenen;
         lciEklenen.Location = new Point(438, 29);
-        lciEklenen.MaxSize = new Size(0, 70);
-        lciEklenen.MinSize = new Size(60, 70);
+        lciEklenen.MaxSize = new Size(0, 76);
+        lciEklenen.MinSize = new Size(60, 76);
         lciEklenen.Name = "lciEklenen";
-        lciEklenen.Size = new Size(146, 70);
+        lciEklenen.Size = new Size(146, 76);
         lciEklenen.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
         lciEklenen.TextVisible = false;
         //
         // lciPlan
         //
-        lciPlan.Control = lblPlan;
+        lciPlan.Control = kartPlan;
         lciPlan.Location = new Point(584, 29);
-        lciPlan.MaxSize = new Size(0, 70);
-        lciPlan.MinSize = new Size(60, 70);
+        lciPlan.MaxSize = new Size(0, 76);
+        lciPlan.MinSize = new Size(60, 76);
         lciPlan.Name = "lciPlan";
-        lciPlan.Size = new Size(146, 70);
+        lciPlan.Size = new Size(146, 76);
         lciPlan.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
         lciPlan.TextVisible = false;
         //
         // lciAliskanlik
         //
-        lciAliskanlik.Control = lblAliskanlik;
+        lciAliskanlik.Control = kartAliskanlik;
         lciAliskanlik.Location = new Point(730, 29);
-        lciAliskanlik.MaxSize = new Size(0, 70);
-        lciAliskanlik.MinSize = new Size(60, 70);
+        lciAliskanlik.MaxSize = new Size(0, 76);
+        lciAliskanlik.MinSize = new Size(60, 76);
         lciAliskanlik.Name = "lciAliskanlik";
-        lciAliskanlik.Size = new Size(150, 70);
+        lciAliskanlik.Size = new Size(150, 76);
         lciAliskanlik.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
         lciAliskanlik.TextVisible = false;
         //
@@ -383,12 +329,12 @@ partial class HaftalikOzetControl
     private DevExpress.XtraLayout.LayoutControl layoutControl;
     private DevExpress.XtraLayout.LayoutControlGroup Root;
     private DevExpress.XtraEditors.LabelControl lblBaslik;
-    private DevExpress.XtraEditors.LabelControl lblTamamlanan;
-    private DevExpress.XtraEditors.LabelControl lblAcik;
-    private DevExpress.XtraEditors.LabelControl lblKacirilan;
-    private DevExpress.XtraEditors.LabelControl lblEklenen;
-    private DevExpress.XtraEditors.LabelControl lblPlan;
-    private DevExpress.XtraEditors.LabelControl lblAliskanlik;
+    private SmartPlan.UI.Yardimcilar.OzetKarti kartTamamlanan;
+    private SmartPlan.UI.Yardimcilar.OzetKarti kartAcik;
+    private SmartPlan.UI.Yardimcilar.OzetKarti kartKacirilan;
+    private SmartPlan.UI.Yardimcilar.OzetKarti kartEklenen;
+    private SmartPlan.UI.Yardimcilar.OzetKarti kartPlan;
+    private SmartPlan.UI.Yardimcilar.OzetKarti kartAliskanlik;
     private DevExpress.XtraGrid.GridControl gridGorevler;
     private DevExpress.XtraGrid.Views.Grid.GridView viewGorevler;
     private DevExpress.XtraGrid.GridControl gridAliskanliklar;

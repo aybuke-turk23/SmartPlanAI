@@ -18,6 +18,9 @@ public partial class DogalDilGorevForm : XtraForm
     public DogalDilGorevForm()
     {
         InitializeComponent();
+        Gorunum.Diyalog(this, btnOlustur);
+        btnOlustur.ImageOptions.SvgImage = Gorunum.Ikon("icon builder/business_idea");
+        btnOlustur.ImageOptions.SvgImageSize = new Size(16, 16);
     }
 
     /// <summary>

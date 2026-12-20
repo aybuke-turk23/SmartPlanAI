@@ -18,6 +18,7 @@ public partial class AliskanlikForm : XtraForm
     public AliskanlikForm(Aliskanlik? aliskanlik = null)
     {
         InitializeComponent();
+        Gorunum.Diyalog(this, btnKaydet);
 
         _duzenlenen = aliskanlik;
         Text = aliskanlik is null ? "Yeni Alışkanlık" : "Alışkanlığı Düzenle";

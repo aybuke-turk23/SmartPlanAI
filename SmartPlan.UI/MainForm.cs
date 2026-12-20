@@ -41,6 +41,155 @@ public partial class MainForm : RibbonForm
             [ribbonPagePlan] = _plan,
             [ribbonPageRapor] = _rapor,
         };
+
+        RibbonuHazirla();
+        DurumCubugunuHazirla();
+    }
+
+    /// <summary>
+    /// Ribbon'un modern görünümü ve SVG ikonları. İkonlar temaya göre renklenir, her DPI'da keskin kalır.
+    /// </summary>
+    private void RibbonuHazirla()
+    {
+        IconOptions.SvgImage = Gorunum.UygulamaIkonu;
+
+        ribbonControl.RibbonStyle = RibbonControlStyle.Office2019;
+        ribbonControl.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
+        ribbonControl.ShowToolbarCustomizeItem = false;
+        ribbonControl.ToolbarLocation = RibbonQuickAccessToolbarLocation.Hidden;
+        ribbonControl.ShowDisplayOptionsMenuButton = DevExpress.Utils.DefaultBoolean.False;
+        ribbonControl.AllowMinimizeRibbon = true;
+
+        Ikonla(btnGorevYeni, "outlook inspired/newtask");
+        Ikonla(btnGorevDuzenle, "icon builder/actions_edit");
+        Ikonla(btnGorevSil, "icon builder/actions_trash");
+        Ikonla(btnGorevTamamla, "icon builder/actions_checkcircled");
+        Ikonla(btnGorevYenile, "icon builder/actions_refresh");
+        Ikonla(btnGorevDogalDil, "icon builder/business_idea");
+        Ikonla(btnGorevExcel, "export/exporttoxlsx");
+        Ikonla(btnGorevPdf, "export/exporttopdf");
+
+        Ikonla(btnAliskanlikYeni, "icon builder/actions_addcircled");
+        Ikonla(btnAliskanlikDuzenle, "icon builder/actions_edit");
+        Ikonla(btnAliskanlikSil, "icon builder/actions_trash");
+        Ikonla(btnAliskanlikIsaretle, "icon builder/actions_checkcircled");
+        Ikonla(btnAliskanlikIsaretiKaldir, "icon builder/actions_rollback");
+        Ikonla(btnAliskanlikYenile, "icon builder/actions_refresh");
+        Ikonla(btnAliskanlikExcel, "export/exporttoxlsx");
+        Ikonla(btnAliskanlikPdf, "export/exporttopdf");
+
+        Ikonla(btnPlanYeni, "scheduling/newappointment");
+        Ikonla(btnPlanDuzenle, "icon builder/actions_edit");
+        Ikonla(btnPlanSil, "icon builder/actions_trash");
+        Ikonla(btnPlanBugun, "scheduling/today");
+        Ikonla(btnPlanGun, "scheduling/dayview");
+        Ikonla(btnPlanHafta, "scheduling/fullweekview");
+        Ikonla(btnPlanAy, "scheduling/monthview");
+        Ikonla(btnPlanYenile, "icon builder/actions_refresh");
+        Ikonla(btnPlanGunumuPlanla, "icon builder/business_idea");
+
+        Ikonla(btnRaporOnceki, "arrows/prev");
+        Ikonla(btnRaporBuHafta, "scheduling/today");
+        Ikonla(btnRaporSonraki, "arrows/next");
+        Ikonla(btnRaporYenile, "icon builder/actions_refresh");
+        Ikonla(btnRaporExcel, "export/exporttoxlsx");
+        Ikonla(btnRaporPdf, "export/exporttopdf");
+
+        // Ana eylemler büyük, yardımcı eylemler küçük gösterilir; ribbon daha sade görünür.
+        foreach (var kucuk in new BarItem[]
+                 {
+                     btnGorevDuzenle, btnGorevSil, btnAliskanlikDuzenle, btnAliskanlikSil, btnPlanDuzenle, btnPlanSil,
+                     btnGorevExcel, btnGorevPdf, btnAliskanlikExcel, btnAliskanlikPdf, btnRaporExcel, btnRaporPdf,
+                     btnPlanGun, btnPlanHafta, btnPlanAy,
+                 })
+        {
+            kucuk.RibbonStyle = RibbonItemStyles.SmallWithText;
+        }
+
+        foreach (var buyuk in new BarItem[]
+                 {
+                     btnGorevYeni, btnGorevTamamla, btnGorevYenile, btnGorevDogalDil,
+                     btnAliskanlikYeni, btnAliskanlikIsaretle, btnAliskanlikIsaretiKaldir, btnAliskanlikYenile,
+                     btnPlanYeni, btnPlanBugun, btnPlanYenile, btnPlanGunumuPlanla,
+                     btnRaporOnceki, btnRaporBuHafta, btnRaporSonraki, btnRaporYenile,
+                 })
+        {
+            buyuk.RibbonStyle = RibbonItemStyles.Large;
+        }
+
+        btnGorevYeni.ItemShortcut = new BarShortcut(Keys.Control | Keys.N);
+        btnGorevYenile.ItemShortcut = new BarShortcut(Keys.F5);
+    }
+
+    private static void Ikonla(BarItem oge, string ikon) => oge.ImageOptions.SvgImage = Gorunum.Ikon(ikon);
+
+    private readonly BarStaticItem _durumTarih = new();
+    private readonly BarStaticItem _durumGorev = new();
+    private readonly BarStaticItem _durumAliskanlik = new();
+    private readonly BarStaticItem _durumYapayZeka = new();
+
+    /// <summary>
+    /// Alt durum çubuğu: bugünün tarihi, açık ve geciken görev sayısı, bugünkü alışkanlık ilerlemesi.
+    /// </summary>
+    private void DurumCubugunuHazirla()
+    {
+        var cubuk = new RibbonStatusBar { Ribbon = ribbonControl, Dock = DockStyle.Bottom };
+        Controls.Add(cubuk);
+        StatusBar = cubuk;
+
+        _durumTarih.ImageOptions.SvgImage = Gorunum.Ikon("icon builder/actions_calendar");
+        _durumGorev.ImageOptions.SvgImage = Gorunum.Ikon("outlook inspired/task");
+        _durumAliskanlik.ImageOptions.SvgImage = Gorunum.Ikon("icon builder/actions_checkcircled");
+        _durumYapayZeka.ImageOptions.SvgImage = Gorunum.Ikon("icon builder/business_idea");
+
+        foreach (var oge in new[] { _durumTarih, _durumGorev, _durumAliskanlik, _durumYapayZeka })
+        {
+            oge.PaintStyle = BarItemPaintStyle.CaptionGlyph;
+            oge.ImageOptions.SvgImageSize = new Size(16, 16);
+            oge.AllowHtmlText = DevExpress.Utils.DefaultBoolean.True;
+            ribbonControl.Items.Add(oge);
+        }
+
+        cubuk.ItemLinks.Add(_durumTarih);
+        cubuk.ItemLinks.Add(_durumGorev, true);
+        cubuk.ItemLinks.Add(_durumAliskanlik, true);
+        _durumYapayZeka.Alignment = BarItemLinkAlignment.Right;
+        cubuk.ItemLinks.Add(_durumYapayZeka);
+
+        var anahtarVar = !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("GEMINI_API_KEY"));
+        _durumYapayZeka.Caption = anahtarVar ? "Yapay zeka hazır" : "Yapay zeka kapalı (GEMINI_API_KEY tanımlı değil)";
+
+        // Görev ya da alışkanlık listesi her yenilendiğinde (ribbon, çift tıklama, listedeki kutu) özet güncellenir.
+        _gorevler.Yenilendi += (_, _) => DurumuGuncelle();
+        _aliskanliklar.Yenilendi += (_, _) => DurumuGuncelle();
+    }
+
+    /// <summary>
+    /// Durum çubuğundaki sayıları veritabanından yeniden hesaplar. Hata olursa sessizce eski değerleri bırakır;
+    /// asıl hatayı kullanıcı zaten ilgili sayfada görür.
+    /// </summary>
+    private void DurumuGuncelle()
+    {
+        _durumTarih.Caption = DateTime.Today.ToString("d MMMM yyyy, dddd", System.Globalization.CultureInfo.GetCultureInfo("tr-TR"));
+
+        try
+        {
+            using var servisler = new SmartPlan.Business.SmartPlanServisleri();
+            var acik = servisler.Gorevler.GetAll()
+                .Where(g => g.Durum is Entities.Enums.GorevDurumu.Yapilacak or Entities.Enums.GorevDurumu.DevamEdiyor)
+                .ToList();
+            var geciken = acik.Count(g => g.SonTarih < DateTime.Now);
+            var aktifler = servisler.Aliskanliklar.GetOzetler().Where(o => o.AktifMi).ToList();
+
+            _durumGorev.Caption = geciken > 0
+                ? $"{acik.Count} açık görev, <color={Gorunum.Html(Gorunum.KritikRenk)}><b>{geciken} gecikmiş</b></color>"
+                : $"{acik.Count} açık görev";
+            _durumAliskanlik.Caption = $"Bugün {aktifler.Count(o => o.BugunYapildi)} / {aktifler.Count} alışkanlık yapıldı";
+        }
+        catch (Exception)
+        {
+            // Durum çubuğu yardımcı bilgidir; veritabanı hatası burada uygulamayı durdurmaz.
+        }
     }
 
     protected override void OnLoad(EventArgs e)
@@ -51,6 +200,7 @@ public partial class MainForm : RibbonForm
         _gorevler.Yenile();
         _aliskanliklar.Yenile();
         _plan.Yenile();
+        DurumuGuncelle();
     }
 
     protected override void OnFormClosed(FormClosedEventArgs e)
@@ -77,6 +227,7 @@ public partial class MainForm : RibbonForm
     private void ribbonControl_SelectedPageChanged(object sender, EventArgs e)
     {
         SeciliSayfayiGoster();
+        DurumuGuncelle();
 
         // "Bugün" ve seri gün değişince değişir; sayfaya her dönüşte güncel hali gösterilir.
         if (ribbonControl.SelectedPage == ribbonPageAliskanliklar)

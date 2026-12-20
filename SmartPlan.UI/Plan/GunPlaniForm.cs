@@ -17,6 +17,7 @@ public partial class GunPlaniForm : XtraForm
     public GunPlaniForm(GunPlaniOnerisi oneri)
     {
         InitializeComponent();
+        Gorunum.Diyalog(this, btnEkle);
 
         Text = $"Günümü Planla – {oneri.Gun.ToDateTime(TimeOnly.MinValue):dd MMMM yyyy, dddd}";
 

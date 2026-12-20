@@ -113,7 +113,7 @@ dotnet test SmartPlan.Tests
 | --- | --- |
 | Görevler | Görev ekleme, düzenleme, silme ve tamamlama; doğal dille görev ekleme; listeyi Excel'e ya da PDF'e aktarma |
 | Alışkanlıklar | Alışkanlık ekleme; "Bugün Yapıldı" işareti (listedeki kutuya tıklayarak da olur); seri takibi; Excel/PDF'e aktarma |
-| Plan | Takvimde plan öğesi ekleme, sürükleyip taşıma, boyutlandırma; "Günümü Planla" ile yapay zekadan gün planı alma |
+| Plan | Takvimde plan öğesi ekleme, sürükleyip taşıma, boyutlandırma; "Günümü Planla" ile yapay zekadan gün planı alma. Öğeler bağlı görevin önceliğine göre renklenir: acil kırmızı, yüksek turuncu, orta mavi, düşük yeşil; görevsiz ve kapanmış görevlere bağlı öğeler gri |
 | Rapor | Haftalık özet; haftalar arasında gezinme; özeti Excel'e ya da PDF'e aktarma |
 
 ## Proje Durumu

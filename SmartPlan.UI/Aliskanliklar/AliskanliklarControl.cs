@@ -37,9 +37,31 @@ public partial class AliskanliklarControl : XtraUserControl
         var bugunDuzenleyicisi = new RepositoryItemCheckEdit();
         gridControl.RepositoryItems.Add(bugunDuzenleyicisi);
         colBugun.ColumnEdit = bugunDuzenleyicisi;
-    }
+
+        // Bugün sütunu büyük, yuvarlak bir onay işareti olarak görünür; tıklanabilir olduğu belli olur.
+        bugunDuzenleyicisi.CheckBoxOptions.Style = DevExpress.XtraEditors.Controls.CheckBoxStyle.SvgCheckBox1;
+        bugunDuzenleyicisi.CheckBoxOptions.SvgImageSize = new Size(20, 20);
+        bugunDuzenleyicisi.GlyphAlignment = DevExpress.Utils.HorzAlignment.Center;
+        colBugun.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+
+        Gorunum.Izgara(gridView, "Henüz alışkanlık yok.\n\"Yeni Alışkanlık\" ile takip etmek istediğiniz ilk alışkanlığı ekleyin.");
+        gridView.FocusRectStyle = DrawFocusRectStyle.None;
+        gridView.RowCellStyle += gridView_RowCellStyle;
+        colAd.AppearanceCell.FontStyleDelta = FontStyle.Bold;
+        colAd.AppearanceCell.Options.UseFont = true;
+
+        foreach (var sutun in new[] { colHedef, colBuHafta, colSeri })
+        {
+            sutun.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            sutun.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+        }    }
 
     private AliskanlikOzeti? SeciliOzet => gridView.GetFocusedRow() as AliskanlikOzeti;
+
+    /// <summary>
+    /// Liste veritabanından her yeniden yüklendiğinde (ekleme, düzenleme, işaretleme sonrası) tetiklenir.
+    /// </summary>
+    public event EventHandler? Yenilendi;
 
     /// <summary>
     /// Listeyi veritabanından yeniden yükler. Verilen Id'ye (yoksa seçili satıra) odaklanır.
@@ -61,6 +83,8 @@ public partial class AliskanliklarControl : XtraUserControl
             if (satir >= 0)
                 gridView.FocusedRowHandle = satir;
         }
+
+        Yenilendi?.Invoke(this, EventArgs.Empty);
     }
 
     public void Yeni()
@@ -237,12 +261,24 @@ public partial class AliskanliklarControl : XtraUserControl
     {
         if (gridView.GetRow(e.RowHandle) is AliskanlikOzeti { AktifMi: false })
         {
-            e.Appearance.ForeColor = Color.Gray;
+            e.Appearance.ForeColor = Gorunum.SolukRenk;
             e.HighPriority = true;
 
             // Öncelikli renk seçim rengini de ezer; seçili satırın arka planı korunur (yazdırırken değil).
             if (e.RowHandle == gridView.FocusedRowHandle && !DisaAktarma.Yazdiriliyor)
                 e.Appearance.BackColor = gridView.PaintAppearance.FocusedRow.BackColor;
+        }
+    }
+
+    /// <summary>
+    /// Süren seriler (aktif alışkanlıklarda) temanın başarı rengiyle ve kalın yazılır.
+    /// </summary>
+    private void gridView_RowCellStyle(object sender, RowCellStyleEventArgs e)
+    {
+        if (e.Column == colSeri && gridView.GetRow(e.RowHandle) is AliskanlikOzeti { AktifMi: true, Seri: > 0 })
+        {
+            e.Appearance.ForeColor = Gorunum.BasariRenk;
+            e.Appearance.FontStyleDelta = FontStyle.Bold;
         }
     }
 }
