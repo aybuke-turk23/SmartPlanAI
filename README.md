@@ -11,6 +11,7 @@ SmartPlan AI, kullanıcıların günlük görev, alışkanlık ve zaman planlar�
 - **Doğal dille görev ekleme:** "Cuma 17:00'ye kadar fizik raporunu bitir, önemli" gibi serbest metinden görev oluşturma
 - **Haftalık özet:** Haftanın tamamlanan, açık ve kaçırılan görevleri, takvimdeki toplam süre ve alışkanlık başarısı
 - **Dışa aktarma:** Görev ve alışkanlık listeleri ile haftalık özetin Excel (.xlsx) ve PDF olarak kaydedilmesi
+- **Modern arayüz:** Windows 11 tarzı WXI teması, SVG ikonlar, öncelik ve durum ikonları, takvimde önceliğe göre renkler, açık görev ve alışkanlık özetini gösteren durum çubuğu
 
 ## Teknolojiler
 
