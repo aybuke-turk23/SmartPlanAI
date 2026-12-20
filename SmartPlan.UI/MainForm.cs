@@ -87,6 +87,7 @@ public partial class MainForm : RibbonForm
         Ikonla(btnPlanAy, "scheduling/monthview");
         Ikonla(btnPlanYenile, "icon builder/actions_refresh");
         Ikonla(btnPlanGunumuPlanla, "icon builder/business_idea");
+        Ikonla(btnPlanSesle, "icon builder/electronics_microphone");
 
         Ikonla(btnRaporOnceki, "arrows/prev");
         Ikonla(btnRaporBuHafta, "scheduling/today");
@@ -110,7 +111,7 @@ public partial class MainForm : RibbonForm
                  {
                      btnGorevYeni, btnGorevTamamla, btnGorevYenile, btnGorevDogalDil,
                      btnAliskanlikYeni, btnAliskanlikIsaretle, btnAliskanlikIsaretiKaldir, btnAliskanlikYenile,
-                     btnPlanYeni, btnPlanBugun, btnPlanYenile, btnPlanGunumuPlanla,
+                     btnPlanYeni, btnPlanBugun, btnPlanYenile, btnPlanGunumuPlanla, btnPlanSesle,
                      btnRaporOnceki, btnRaporBuHafta, btnRaporSonraki, btnRaporYenile,
                  })
         {
@@ -304,4 +305,6 @@ public partial class MainForm : RibbonForm
 
     // Hatalar GunumuPlanla içinde kullanıcıya gösterilir; olay işleyicisi bu yüzden async void olabilir.
     private async void btnPlanGunumuPlanla_ItemClick(object sender, ItemClickEventArgs e) => await _plan.GunumuPlanla();
+
+    private async void btnPlanSesle_ItemClick(object sender, ItemClickEventArgs e) => await _plan.SesleePlanla();
 }

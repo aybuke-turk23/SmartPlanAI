@@ -99,6 +99,23 @@ public class GeminiIstemcisiTests
         Assert.Equal("object", govde["generationConfig"]!["responseJsonSchema"]!["type"]!.GetValue<string>());
     }
 
+    [Fact]
+    public async Task JsonUret_EkleriMetindenSonraBase64Gonderir()
+    {
+        var isleyici = new SahteIsleyici(HttpStatusCode.OK, Aday("""[{"text":"{}"}]"""));
+        byte[] ses = [0x52, 0x49, 0x46, 0x46];
+
+        await OrtamDegiskeniyle("test-anahtari", () =>
+            new GeminiIstemcisi(new HttpClient(isleyici))
+                .JsonUretAsync("talimat", "istem", Sema, [new YapayZekaEki("audio/wav", ses)]));
+
+        var parcalar = JsonNode.Parse(Assert.Single(isleyici.Istekler).Govde)!["contents"]![0]!["parts"]!.AsArray();
+        Assert.Equal(2, parcalar.Count);
+        Assert.Equal("istem", parcalar[0]!["text"]!.GetValue<string>());
+        Assert.Equal("audio/wav", parcalar[1]!["inlineData"]!["mimeType"]!.GetValue<string>());
+        Assert.Equal(Convert.ToBase64String(ses), parcalar[1]!["inlineData"]!["data"]!.GetValue<string>());
+    }
+
     [Theory]
     [InlineData(HttpStatusCode.Forbidden, "reddedildi")]
     [InlineData(HttpStatusCode.NotFound, "modeli bulunamadı")]

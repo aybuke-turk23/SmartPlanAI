@@ -19,7 +19,7 @@ public sealed class GeminiIstemcisi : IYapayZekaIstemcisi
     private const string AdresSablonu = "https://generativelanguage.googleapis.com/v1beta/models/{0}:generateContent";
 
     // HttpClient uygulama boyunca tek örnek olarak kullanılır (her istekte yenisini açmak soket tüketir).
-    private static readonly HttpClient PaylasilanHttp = new() { Timeout = TimeSpan.FromSeconds(90) };
+    private static readonly HttpClient PaylasilanHttp = new() { Timeout = TimeSpan.FromSeconds(120) };
 
     private readonly HttpClient _http;
 
@@ -34,7 +34,11 @@ public sealed class GeminiIstemcisi : IYapayZekaIstemcisi
         _http = http;
     }
 
-    public async Task<string> JsonUretAsync(string sistemTalimati, string istem, JsonObject sema, CancellationToken iptal = default)
+    public Task<string> JsonUretAsync(string sistemTalimati, string istem, JsonObject sema, CancellationToken iptal = default) =>
+        JsonUretAsync(sistemTalimati, istem, sema, [], iptal);
+
+    public async Task<string> JsonUretAsync(string sistemTalimati, string istem, JsonObject sema, IReadOnlyList<YapayZekaEki> ekler,
+        CancellationToken iptal = default)
     {
         var anahtar = Environment.GetEnvironmentVariable(AnahtarDegiskeni);
 
@@ -55,7 +59,7 @@ public sealed class GeminiIstemcisi : IYapayZekaIstemcisi
             ["contents"] = new JsonArray(new JsonObject
             {
                 ["role"] = "user",
-                ["parts"] = new JsonArray(new JsonObject { ["text"] = istem }),
+                ["parts"] = Parcalar(istem, ekler),
             }),
             ["generationConfig"] = new JsonObject
             {
@@ -105,6 +109,28 @@ public sealed class GeminiIstemcisi : IYapayZekaIstemcisi
                 throw new YapayZekaException(HataMesaji(yanit.StatusCode, metin, model));
             }
         }
+    }
+
+    /// <summary>
+    /// İstek parçaları: önce metin, ardından her ek base64 olarak (inlineData).
+    /// </summary>
+    private static JsonArray Parcalar(string istem, IReadOnlyList<YapayZekaEki> ekler)
+    {
+        var parcalar = new JsonArray(new JsonObject { ["text"] = istem });
+
+        foreach (var ek in ekler)
+        {
+            parcalar.Add(new JsonObject
+            {
+                ["inlineData"] = new JsonObject
+                {
+                    ["mimeType"] = ek.MimeTuru,
+                    ["data"] = Convert.ToBase64String(ek.Veri),
+                },
+            });
+        }
+
+        return parcalar;
     }
 
     /// <summary>

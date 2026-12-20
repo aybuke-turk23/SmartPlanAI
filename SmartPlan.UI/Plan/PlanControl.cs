@@ -139,16 +139,36 @@ public partial class PlanControl : XtraUserControl
     /// Takvimde seçili gün (geçmişse bugün) için yapay zekadan plan önerisi alır, önizleme penceresinde gösterir
     /// ve kullanıcının onayladığı öğeleri takvime ekler.
     /// </summary>
-    public async Task GunumuPlanla()
+    public Task GunumuPlanla() => _planlaniyor ? Task.CompletedTask : PlanlaAsync(SeciliGun(), anlatim: null);
+
+    /// <summary>
+    /// Kullanıcı gününü sesle (ya da yazarak) anlatır; anlatım ve açık görevlerden plan önerisi alınır.
+    /// </summary>
+    public async Task SesleePlanla()
     {
         if (_planlaniyor)
             return;
 
+        using var form = new SesliPlanForm(SeciliGun());
+
+        if (form.ShowDialog(FindForm()) != DialogResult.OK)
+            return;
+
+        await PlanlaAsync(form.Gun, form.Anlatim);
+    }
+
+    /// <summary>Takvimde seçili gün; geçmiş bir gün seçiliyse bugün.</summary>
+    private DateOnly SeciliGun()
+    {
         var bugun = DateOnly.FromDateTime(DateTime.Today);
         var gun = DateOnly.FromDateTime(schedulerControl.SelectedInterval.Start);
+        return gun < bugun ? bugun : gun;
+    }
 
-        if (gun < bugun)
-            gun = bugun;
+    private async Task PlanlaAsync(DateOnly gun, string? anlatim)
+    {
+        if (_planlaniyor)
+            return;
 
         List<Gorev> gorevler = [];
         List<PlanOgesi> mevcutPlanlar = [];
@@ -175,7 +195,7 @@ public partial class PlanControl : XtraUserControl
 
                 try
                 {
-                    oneri = await new GunPlanlayici().OneriAlAsync(gun, gorevler, mevcutPlanlar);
+                    oneri = await new GunPlanlayici().OneriAlAsync(gun, gorevler, mevcutPlanlar, anlatim: anlatim);
                 }
                 finally
                 {
@@ -195,7 +215,7 @@ public partial class PlanControl : XtraUserControl
         {
             XtraMessageBox.Show(FindForm(),
                 "Yapay zeka bu gün için uygun bir öneri üretemedi. Günün boş saatleri dolu olabilir; başka bir gün deneyin.",
-                "Günümü Planla", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                anlatim is null ? "Günümü Planla" : "Sesle Planla", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
 

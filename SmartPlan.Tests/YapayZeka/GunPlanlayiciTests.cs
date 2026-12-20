@@ -175,5 +175,68 @@ public class GunPlanlayiciTests
         Assert.Contains("Matematik ödevi", istemci.SonIstem);
         Assert.DoesNotContain("Eski iş", istemci.SonIstem);
         Assert.Contains("\"calismaAraligi\":{\"baslangic\":\"08:00\",\"bitis\":\"22:00\"}", istemci.SonIstem);
+        Assert.DoesNotContain("kullaniciAnlatimi", istemci.SonIstem);
+    }
+
+    [Fact]
+    public async Task OneriAl_AnlatimiIstemeKoyarGenisAraliktaPlanlar()
+    {
+        var istemci = new SahteYapayZekaIstemcisi(Yanit(
+            Oneri(0, "Spor", "07:00", "08:00"),
+            Oneri(0, "Ders çalış", "22:30", "24:00")));
+
+        var oneri = await new GunPlanlayici(istemci).OneriAlAsync(Gun, Gorevler, [], new DateTime(2026, 12, 19, 9, 0, 0),
+            anlatim: "  Sabah 7'de spora gideceğim, gece de ders çalışacağım.  ");
+
+        Assert.Contains("\"kullaniciAnlatimi\":\"Sabah 7'de spora gideceğim, gece de ders çalışacağım.\"", istemci.SonIstem);
+        Assert.Contains("\"calismaAraligi\":{\"baslangic\":\"06:00\",\"bitis\":\"24:00\"}", istemci.SonIstem);
+
+        // Kullanıcının söylediği sabah ve gece saatleri kırpılmaz.
+        Assert.Collection(oneri.Oneriler,
+            o => Assert.Equal((S(7), S(8)), (o.Baslangic, o.Bitis)),
+            o => Assert.Equal((S(22, 30), Gun.ToDateTime(TimeOnly.MinValue).AddDays(1)), (o.Baslangic, o.Bitis)));
+    }
+
+    [Fact]
+    public async Task OneriAl_AnlatimVarsaAcikGorevOlmadanPlanlar()
+    {
+        var istemci = new SahteYapayZekaIstemcisi(Yanit(Oneri(0, "Toplantı", "10:00", "11:00")));
+
+        var oneri = await new GunPlanlayici(istemci).OneriAlAsync(Gun, [], [], new DateTime(2026, 12, 19, 9, 0, 0),
+            anlatim: "10'da toplantım var.");
+
+        Assert.Equal("Toplantı", Assert.Single(oneri.Oneriler).Baslik);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("   ")]
+    public async Task OneriAl_BosAnlatimAnlatimSayilmaz(string? anlatim)
+    {
+        var istemci = new SahteYapayZekaIstemcisi(Yanit());
+
+        await Assert.ThrowsAsync<IsKuraliException>(() =>
+            new GunPlanlayici(istemci).OneriAlAsync(Gun, [], [], new DateTime(2026, 12, 19, 9, 0, 0), anlatim: anlatim));
+        Assert.Equal(0, istemci.CagriSayisi);
+    }
+
+    [Fact]
+    public async Task OneriAl_CokUzunAnlatimiReddeder()
+    {
+        var istemci = new SahteYapayZekaIstemcisi(Yanit());
+
+        await Assert.ThrowsAsync<IsKuraliException>(() =>
+            new GunPlanlayici(istemci).OneriAlAsync(Gun, Gorevler, [], new DateTime(2026, 12, 19, 9, 0, 0),
+                anlatim: new string('a', GunPlanlayici.EnUzunAnlatim + 1)));
+        Assert.Equal(0, istemci.CagriSayisi);
+    }
+
+    [Fact]
+    public void CalismaAraligi_GenisAralikSabah6GeceYarisi()
+    {
+        var (bas, bit) = GunPlanlayici.CalismaAraligi(Gun, new DateTime(2026, 12, 19, 9, 0, 0), genis: true);
+
+        Assert.Equal(S(6), bas);
+        Assert.Equal(Gun.ToDateTime(TimeOnly.MinValue).AddDays(1), bit);
     }
 }

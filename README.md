@@ -8,6 +8,7 @@ SmartPlan AI, kullanıcıların günlük görev, alışkanlık ve zaman planlar�
 - **Alışkanlık takibi:** Günlük ve haftalık alışkanlıkların işaretlenmesi ve seri (streak) hesabı
 - **Zaman planı:** Takvimde gün, hafta ve ay görünümüyle planlama
 - **Yapay zeka ile "Günümü Planla":** Açık görevlere göre günlük plan önerisi; kullanıcı onayladıklarını takvime ekler
+- **Sesle planlama:** Kullanıcı gününü mikrofona anlatır ("9'da dersim var, 1'de annemle yemek yiyeceğim..."); kayıt yapay zekayla yazıya dökülür, kullanıcı metni kontrol edip düzeltir ve anlattığı saatlere göre gün planı önerilir
 - **Doğal dille görev ekleme:** "Cuma 17:00'ye kadar fizik raporunu bitir, önemli" gibi serbest metinden görev oluşturma
 - **Haftalık özet:** Haftanın tamamlanan, açık ve kaçırılan görevleri, takvimdeki toplam süre ve alışkanlık başarısı
 - **Dışa aktarma:** Görev ve alışkanlık listeleri ile haftalık özetin Excel (.xlsx) ve PDF olarak kaydedilmesi
@@ -20,7 +21,8 @@ SmartPlan AI, kullanıcıların günlük görev, alışkanlık ve zaman planlar�
 - Windows Forms
 - DevExpress WinForms
 - SQL Server LocalDB + Entity Framework Core
-- Google Gemini API (HttpClient ile)
+- Google Gemini API (HttpClient ile; konuşmayı yazıya dökme de Gemini ile yapılır)
+- NAudio (mikrofondan ses kaydı)
 
 ## Mimari
 
@@ -79,7 +81,7 @@ UI → Business → DataAccess → Entities
 
 ### Yapay zeka (Gemini) ayarı
 
-"Günümü Planla" ve "Doğal Dille Ekle" özellikleri Google Gemini API'sini kullanır. Bu özellikler dışında uygulama anahtar olmadan da çalışır.
+"Günümü Planla", "Sesle Planla" ve "Doğal Dille Ekle" özellikleri Google Gemini API'sini kullanır. Bu özellikler dışında uygulama anahtar olmadan da çalışır.
 
 1. [Google AI Studio](https://aistudio.google.com/apikey) üzerinden bir API anahtarı oluşturun.
 2. Anahtarı kullanıcı ortam değişkeni olarak tanımlayın (komut istemi ya da PowerShell):
@@ -96,6 +98,7 @@ Anahtar yalnızca ortam değişkeninde tutulur, repoya eklenmez. Kullanılan mod
 
 - **"Veritabanına bağlanılamadı" hatası:** LocalDB'nin kurulu ve çalışır olduğunu kontrol edin: `sqllocaldb info` komutu `MSSQLLocalDB` örneğini listelemelidir. Gerekirse `sqllocaldb start MSSQLLocalDB` ile başlatın.
 - **DevExpress paketleri bulunamıyor:** 2. adımdaki NuGet kaynağının eklendiğini `dotnet nuget list source` ile kontrol edin.
+- **"Sesle Planla" mikrofonu kullanamıyor:** Windows **Ayarlar > Gizlilik ve güvenlik > Mikrofon** bölümünde mikrofon erişiminin ve **Masaüstü uygulamalarının mikrofonunuza erişmesine izin ver** seçeneğinin açık olduğunu kontrol edin. Mikrofon yoksa gün anlatımı pencereye yazılarak da verilebilir. Kayıt yalnızca bellekte tutulur, diske kaydedilmez; yazıya dökülmek için Gemini API'sine gönderilir.
 - **Dışa aktarılan dosya kaydedilemiyor:** Aynı adlı dosya Excel'de ya da bir PDF okuyucuda açıksa kapatıp tekrar deneyin.
 
 ## Testler
@@ -114,7 +117,7 @@ dotnet test SmartPlan.Tests
 | --- | --- |
 | Görevler | Görev ekleme, düzenleme, silme ve tamamlama; doğal dille görev ekleme; listeyi Excel'e ya da PDF'e aktarma |
 | Alışkanlıklar | Alışkanlık ekleme; "Bugün Yapıldı" işareti (listedeki kutuya tıklayarak da olur); seri takibi; Excel/PDF'e aktarma |
-| Plan | Takvimde plan öğesi ekleme, sürükleyip taşıma, boyutlandırma; "Günümü Planla" ile yapay zekadan gün planı alma. Öğeler bağlı görevin önceliğine göre renklenir: acil kırmızı, yüksek turuncu, orta mavi, düşük yeşil; görevsiz ve kapanmış görevlere bağlı öğeler gri |
+| Plan | Takvimde plan öğesi ekleme, sürükleyip taşıma, boyutlandırma; "Günümü Planla" ile yapay zekadan gün planı alma; "Sesle Planla" ile günü anlatarak plan alma (en fazla 3 dakikalık kayıt, döküm düzenlenebilir). Öğeler bağlı görevin önceliğine göre renklenir: acil kırmızı, yüksek turuncu, orta mavi, düşük yeşil; görevsiz ve kapanmış görevlere bağlı öğeler gri |
 | Rapor | Haftalık özet; haftalar arasında gezinme; özeti Excel'e ya da PDF'e aktarma |
 
 ## Proje Durumu

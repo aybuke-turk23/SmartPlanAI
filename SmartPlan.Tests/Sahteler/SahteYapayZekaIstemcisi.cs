@@ -19,9 +19,19 @@ public sealed class SahteYapayZekaIstemcisi : IYapayZekaIstemcisi
 
     public int CagriSayisi { get; private set; }
 
-    public Task<string> JsonUretAsync(string sistemTalimati, string istem, JsonObject sema, CancellationToken iptal = default)
+    /// <summary>
+    /// Son istekle gönderilen ekler (ör. ses kaydı).
+    /// </summary>
+    public IReadOnlyList<YapayZekaEki> SonEkler { get; private set; } = [];
+
+    public Task<string> JsonUretAsync(string sistemTalimati, string istem, JsonObject sema, CancellationToken iptal = default) =>
+        JsonUretAsync(sistemTalimati, istem, sema, [], iptal);
+
+    public Task<string> JsonUretAsync(string sistemTalimati, string istem, JsonObject sema, IReadOnlyList<YapayZekaEki> ekler,
+        CancellationToken iptal = default)
     {
         SonIstem = istem;
+        SonEkler = ekler;
         CagriSayisi++;
         return Task.FromResult(_yanit);
     }
