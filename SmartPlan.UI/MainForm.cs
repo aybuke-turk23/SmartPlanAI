@@ -142,12 +142,14 @@ public partial class MainForm : RibbonForm
         _karanlikModu.Caption = "Karanlık Mod";
         _karanlikModu.Checked = Gorunum.KaranlikMod;
         _karanlikModu.RibbonStyle = RibbonItemStyles.Large;
+        Ikonla(_karanlikModu, "icon builder/weather_moon");
         _karanlikModu.CheckedChanged += (_, _) => Gorunum.KaranlikModuDegistir(_karanlikModu.Checked);
         ribbonControl.Items.Add(_karanlikModu);
 
         _bildirimler.Caption = "Bildirimler";
         _bildirimler.Checked = Tercihler.Oku(BildirimAnahtari, true);
         _bildirimler.RibbonStyle = RibbonItemStyles.Large;
+        Ikonla(_bildirimler, "icon builder/actions_bell");
         _bildirimler.CheckedChanged += (_, _) =>
         {
             Tercihler.Yaz(BildirimAnahtari, _bildirimler.Checked);
