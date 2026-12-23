@@ -1,6 +1,8 @@
 using DevExpress.XtraBars;
 using DevExpress.XtraBars.Ribbon;
 using DevExpress.XtraEditors;
+using SmartPlan.Business;
+using SmartPlan.Business.Services;
 using SmartPlan.UI.Aliskanliklar;
 using SmartPlan.UI.Gorevler;
 using SmartPlan.UI.Plan;
@@ -143,14 +145,62 @@ public partial class MainForm : RibbonForm
         _karanlikModu.CheckedChanged += (_, _) => Gorunum.KaranlikModuDegistir(_karanlikModu.Checked);
         ribbonControl.Items.Add(_karanlikModu);
 
-        var grup = new RibbonPageGroup { Text = "Görünüm" };
+        _bildirimler.Caption = "Bildirimler";
+        _bildirimler.Checked = Tercihler.Oku(BildirimAnahtari, true);
+        _bildirimler.RibbonStyle = RibbonItemStyles.Large;
+        _bildirimler.CheckedChanged += (_, _) =>
+        {
+            Tercihler.Yaz(BildirimAnahtari, _bildirimler.Checked);
+            BildirimleriUygula(_bildirimler.Checked);
+        };
+        ribbonControl.Items.Add(_bildirimler);
+
+        var grup = new RibbonPageGroup { Text = "Görünüm ve Bildirim" };
         grup.ItemLinks.Add(_karanlikModu);
+        grup.ItemLinks.Add(_bildirimler);
 
         var sayfa = new RibbonPage { Text = "Ayarlar" };
         sayfa.Groups.Add(grup);
         ribbonControl.Pages.Add(sayfa);
 
         _sayfaIcerikleri[sayfa] = _ayarlar;
+
+        _bildirimSimgesi.Icon = SystemIcons.Application;
+        _bildirimSimgesi.Text = "SmartPlan AI";
+        _bildirimZamanlayicisi.Tick += (_, _) => BildirimleriKontrolEt();
+    }
+
+    /// <summary>
+    /// Bildirimler açıksa tepsi simgesi görünür ve dakikada bir kontrol yapılır; kapalıysa hepsi durur.
+    /// </summary>
+    private void BildirimleriUygula(bool acik)
+    {
+        _bildirimSimgesi.Visible = acik;
+        _bildirimZamanlayicisi.Enabled = acik;
+
+        if (acik)
+            BildirimleriKontrolEt();
+    }
+
+    /// <summary>
+    /// Yaklaşan ya da yeni geciken görevleri ve birazdan başlayacak plan öğelerini masaüstü bildirimi olarak gösterir.
+    /// </summary>
+    private void BildirimleriKontrolEt()
+    {
+        try
+        {
+            var simdi = DateTime.Now;
+            using var servisler = new SmartPlanServisleri();
+            var gorevler = servisler.Gorevler.GetAll();
+            var planOgeleri = servisler.Plan.GetAralik(simdi, simdi.Add(BildirimHesaplayici.PlanUyarisi).AddMinutes(1));
+
+            foreach (var bildirim in _bildirimHesaplayici.Hesapla(gorevler, planOgeleri, simdi))
+                _bildirimSimgesi.ShowBalloonTip(8000, bildirim.Baslik, bildirim.Metin, ToolTipIcon.Info);
+        }
+        catch (Exception)
+        {
+            // Bildirim yardımcı bir özelliktir; veritabanı hatası uygulamayı durdurmaz.
+        }
     }
 
     private static void Ikonla(BarItem oge, string ikon) => oge.ImageOptions.SvgImage = Gorunum.Ikon(ikon);
@@ -160,6 +210,11 @@ public partial class MainForm : RibbonForm
     private readonly BarStaticItem _durumAliskanlik = new();
     private readonly BarStaticItem _durumYapayZeka = new();
     private readonly BarCheckItem _karanlikModu = new();
+    private readonly BarCheckItem _bildirimler = new();
+    private readonly BildirimHesaplayici _bildirimHesaplayici = new();
+    private readonly NotifyIcon _bildirimSimgesi = new();
+    private readonly System.Windows.Forms.Timer _bildirimZamanlayicisi = new() { Interval = 60_000 };
+    private const string BildirimAnahtari = "bildirimler";
 
     /// <summary>
     /// Alt durum çubuğu: bugünün tarihi, açık ve geciken görev sayısı, bugünkü alışkanlık ilerlemesi.
@@ -235,6 +290,7 @@ public partial class MainForm : RibbonForm
         _aliskanliklar.Yenile();
         _plan.Yenile();
         DurumuGuncelle();
+        BildirimleriUygula(_bildirimler.Checked);
     }
 
     protected override void OnFormClosed(FormClosedEventArgs e)
@@ -245,6 +301,8 @@ public partial class MainForm : RibbonForm
         _rapor.Dispose();
         _hazirlaniyor.Dispose();
         _ayarlar.Dispose();
+        _bildirimZamanlayicisi.Dispose();
+        _bildirimSimgesi.Dispose();
         base.OnFormClosed(e);
     }
 

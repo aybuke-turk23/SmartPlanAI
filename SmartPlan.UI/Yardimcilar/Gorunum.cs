@@ -42,16 +42,10 @@ public static class Gorunum
     public static void KaranlikModuDegistir(bool karanlik)
     {
         UygulaPalet(karanlik);
-        try
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(AyarDosyasi)!);
-            File.WriteAllText(AyarDosyasi, karanlik ? "karanlik" : "acik");
-        }
-        catch (Exception)
-        {
-            // Tercih kaydedilemezse tema yine değişmiş olur; bir sonraki açılışta varsayılana döner.
-        }
+        Tercihler.Yaz(KaranlikModAnahtari, karanlik);
     }
+
+    private const string KaranlikModAnahtari = "karanlik-mod";
 
     /// <summary>
     /// WXI temasının koyu ("Darkness") ya da açık ("Default") paleti. Her iki palet de WXI temasına aittir.
@@ -62,20 +56,7 @@ public static class Gorunum
         UserLookAndFeel.Default.SetSkinStyle(karanlik ? SkinSvgPalette.WXI.Darkness : SkinSvgPalette.WXI.Default);
     }
 
-    private static readonly string AyarDosyasi = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SmartPlan", "tema.txt");
-
-    private static bool KayitliKaranlikMi()
-    {
-        try
-        {
-            return File.Exists(AyarDosyasi) && File.ReadAllText(AyarDosyasi).Trim() == "karanlik";
-        }
-        catch (Exception)
-        {
-            return false;
-        }
-    }
+    private static bool KayitliKaranlikMi() => Tercihler.Oku(KaranlikModAnahtari, false);
 
     /// <summary>
     /// DevExpress ikon galerisinden SVG ikon. Ad, galerideki yolun "svgimages/" sonrasıdır
