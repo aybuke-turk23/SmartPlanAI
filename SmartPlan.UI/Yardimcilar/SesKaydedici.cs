@@ -4,6 +4,7 @@ namespace SmartPlan.UI.Yardimcilar;
 
 /// <summary>
 /// Varsayılan mikrofondan bellekte WAV kaydı (16 kHz, 16 bit, mono: konuşma için yeterli ve küçük).
+/// Mikrofon 16 kHz'i açmayı reddederse 44.1 / 48 kHz'de açılır ve ses 16 kHz'e indirgenerek kaydedilir.
 /// Kayıt diske yazılmaz. Olaylar arayüz iş parçacığında tetiklenir (WaveIn kendi iş parçacığında çalışır;
 /// olaylar oluşturulduğu SynchronizationContext'e aktarılır).
 /// </summary>
@@ -12,13 +13,24 @@ public sealed class SesKaydedici : IDisposable
     /// <summary>Kaydın en uzun süresi; dolunca kayıt kendiliğinden durur.</summary>
     public static readonly TimeSpan EnUzunSure = TimeSpan.FromMinutes(3);
 
-    private static readonly WaveFormat Bicim = new(16000, 16, 1);
+    /// <summary>Kaydın hedef hızı; WAV dosyası bu hızda yazılır.</summary>
+    private const int HedefHiz = 16000;
+
+    /// <summary>Denenecek mikrofon hızları, sırayla. Önce hedef hız denenir.</summary>
+    private static readonly int[] DenenecekHizlar = [HedefHiz, 44100, 48000];
+
+    private static readonly WaveFormat HedefBicim = new(HedefHiz, 16, 1);
 
     private readonly SynchronizationContext? _baglam = SynchronizationContext.Current;
     private WaveIn? _mikrofon;
     private MemoryStream? _akis;
     private WaveFileWriter? _yazici;
     private long _toplamBayt;
+
+    // Yeniden örnekleme durumu: mikrofonun gerçek hızı ve şimdiye kadar işlenen örnekler.
+    private int _girisHizi;
+    private long _girisOrnekSayisi;
+    private long _cikisOrnekSayisi;
 
     /// <summary>Kayıt sürerken anlık ses seviyesi (0-1) ve geçen süre; arayüzde ölçer için.</summary>
     public event EventHandler<(float Seviye, TimeSpan Sure)>? Ilerledi;
@@ -33,7 +45,7 @@ public sealed class SesKaydedici : IDisposable
     /// <summary>Bilgisayarda kayıt yapılabilecek bir mikrofon var mı.</summary>
     public static bool MikrofonVar => WaveIn.DeviceCount > 0;
 
-    public TimeSpan Sure => TimeSpan.FromSeconds((double)_toplamBayt / Bicim.AverageBytesPerSecond);
+    public TimeSpan Sure => TimeSpan.FromSeconds((double)_toplamBayt / HedefBicim.AverageBytesPerSecond);
 
     public void Baslat()
     {
@@ -43,14 +55,52 @@ public sealed class SesKaydedici : IDisposable
         if (!MikrofonVar)
             throw new InvalidOperationException("Bilgisayarda bir mikrofon bulunamadı.");
 
-        _akis = new MemoryStream();
-        _yazici = new WaveFileWriter(new KapatmayanAkis(_akis), Bicim);
-        _toplamBayt = 0;
+        Exception? sonHata = null;
+        foreach (var hiz in DenenecekHizlar)
+        {
+            if (DeneBaslat(hiz, out sonHata))
+                return;
+        }
 
-        _mikrofon = new WaveIn { WaveFormat = Bicim, BufferMilliseconds = 100 };
-        _mikrofon.DataAvailable += VeriGeldi;
-        _mikrofon.RecordingStopped += KayitDurdu;
-        _mikrofon.StartRecording();
+        throw new InvalidOperationException(
+            $"Mikrofon kayda açılamadı. Son hata: {sonHata?.Message}", sonHata);
+    }
+
+    private bool DeneBaslat(int girisHizi, out Exception? hata)
+    {
+        hata = null;
+
+        _akis = new MemoryStream();
+        _yazici = new WaveFileWriter(new KapatmayanAkis(_akis), HedefBicim);
+        _toplamBayt = 0;
+        _girisHizi = girisHizi;
+        _girisOrnekSayisi = 0;
+        _cikisOrnekSayisi = 0;
+
+        var mikrofon = new WaveIn { WaveFormat = new WaveFormat(girisHizi, 16, 1), BufferMilliseconds = 100 };
+        mikrofon.DataAvailable += VeriGeldi;
+        mikrofon.RecordingStopped += KayitDurdu;
+        _mikrofon = mikrofon;
+
+        try
+        {
+            mikrofon.StartRecording();
+            return true;
+        }
+        catch (Exception ex)
+        {
+            hata = ex;
+            _mikrofon = null;
+            mikrofon.DataAvailable -= VeriGeldi;
+            mikrofon.RecordingStopped -= KayitDurdu;
+            mikrofon.Dispose();
+
+            _yazici?.Dispose();
+            _yazici = null;
+            _akis?.Dispose();
+            _akis = null;
+            return false;
+        }
     }
 
     public void Durdur() => _mikrofon?.StopRecording();
@@ -65,17 +115,31 @@ public sealed class SesKaydedici : IDisposable
         if (_yazici is null)
             return;
 
-        _yazici.Write(e.Buffer, 0, e.BytesRecorded);
-        _toplamBayt += e.BytesRecorded;
-
-        // Tampondaki en yüksek genlik: 16 bit örnekler.
+        // Mikrofon mono 16 bit verir; her örneği hedef hıza (16 kHz) en yakın komşu yöntemiyle indirger.
+        var girisSayisi = e.BytesRecorded / 2;
+        var cikis = new short[girisSayisi * HedefHiz / _girisHizi + 2];
+        var cikisSayisi = 0;
         var enYuksek = 0;
-        for (var i = 0; i + 1 < e.BytesRecorded; i += 2)
+
+        for (var i = 0; i < girisSayisi; i++)
         {
-            var ornek = Math.Abs((int)BitConverter.ToInt16(e.Buffer, i));
-            if (ornek > enYuksek)
-                enYuksek = ornek;
+            var ornek = BitConverter.ToInt16(e.Buffer, i * 2);
+            enYuksek = Math.Max(enYuksek, Math.Abs((int)ornek));
+
+            // Bu giriş örneğinin zaman aralığına düşen tüm hedef örnekleri yaz.
+            while (_cikisOrnekSayisi * _girisHizi < (_girisOrnekSayisi + 1) * HedefHiz)
+            {
+                cikis[cikisSayisi++] = ornek;
+                _cikisOrnekSayisi++;
+            }
+
+            _girisOrnekSayisi++;
         }
+
+        var bayt = new byte[cikisSayisi * 2];
+        Buffer.BlockCopy(cikis, 0, bayt, 0, bayt.Length);
+        _yazici.Write(bayt, 0, bayt.Length);
+        _toplamBayt += bayt.Length;
 
         var sure = Sure;
         Bildir(() => Ilerledi?.Invoke(this, (Math.Min(1f, enYuksek / 32768f), sure)));
