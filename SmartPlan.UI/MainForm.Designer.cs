@@ -420,7 +420,9 @@ partial class MainForm
         // ribbonPageGroupPlanYapayZeka
         //
         ribbonPageGroupPlanYapayZeka.ItemLinks.Add(btnPlanGunumuPlanla);
-        ribbonPageGroupPlanYapayZeka.ItemLinks.Add(btnPlanSesle);
+        // "Sesle Planla" düğmesi gizlendi (ses kaydı donanım sorunu nedeniyle). Kod korunuyor;
+        // geri açmak için aşağıdaki satırı yeniden ekleyin.
+        // ribbonPageGroupPlanYapayZeka.ItemLinks.Add(btnPlanSesle);
         ribbonPageGroupPlanYapayZeka.AllowTextClipping = false;
         ribbonPageGroupPlanYapayZeka.Name = "ribbonPageGroupPlanYapayZeka";
         ribbonPageGroupPlanYapayZeka.Text = "Yapay Zeka";
