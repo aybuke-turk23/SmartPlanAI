@@ -27,6 +27,14 @@ public partial class MainForm : RibbonForm
         Appearance = { TextOptions = { HAlignment = DevExpress.Utils.HorzAlignment.Center, VAlignment = DevExpress.Utils.VertAlignment.Center } },
     };
 
+    private readonly LabelControl _ayarlar = new()
+    {
+        Dock = DockStyle.Fill,
+        Text = "Karanlık mod için Ayarlar sekmesindeki \"Karanlık Mod\" düğmesini kullanın. Seçim bir sonraki açılışta da korunur.",
+        AutoSizeMode = LabelAutoSizeMode.None,
+        Appearance = { TextOptions = { HAlignment = DevExpress.Utils.HorzAlignment.Center, VAlignment = DevExpress.Utils.VertAlignment.Center } },
+    };
+
     private readonly Dictionary<RibbonPage, Control> _sayfaIcerikleri;
 
     public MainForm()
@@ -120,6 +128,29 @@ public partial class MainForm : RibbonForm
 
         btnGorevYeni.ItemShortcut = new BarShortcut(Keys.Control | Keys.N);
         btnGorevYenile.ItemShortcut = new BarShortcut(Keys.F5);
+
+        AyarlarSayfasiniHazirla();
+    }
+
+    /// <summary>
+    /// "Ayarlar" sekmesi: karanlık mod düğmesi. Düğme ribbon'da olduğu için pencerenin altında kalmaz.
+    /// </summary>
+    private void AyarlarSayfasiniHazirla()
+    {
+        _karanlikModu.Caption = "Karanlık Mod";
+        _karanlikModu.Checked = Gorunum.KaranlikMod;
+        _karanlikModu.RibbonStyle = RibbonItemStyles.Large;
+        _karanlikModu.CheckedChanged += (_, _) => Gorunum.KaranlikModuDegistir(_karanlikModu.Checked);
+        ribbonControl.Items.Add(_karanlikModu);
+
+        var grup = new RibbonPageGroup { Text = "Görünüm" };
+        grup.ItemLinks.Add(_karanlikModu);
+
+        var sayfa = new RibbonPage { Text = "Ayarlar" };
+        sayfa.Groups.Add(grup);
+        ribbonControl.Pages.Add(sayfa);
+
+        _sayfaIcerikleri[sayfa] = _ayarlar;
     }
 
     private static void Ikonla(BarItem oge, string ikon) => oge.ImageOptions.SvgImage = Gorunum.Ikon(ikon);
@@ -128,6 +159,7 @@ public partial class MainForm : RibbonForm
     private readonly BarStaticItem _durumGorev = new();
     private readonly BarStaticItem _durumAliskanlik = new();
     private readonly BarStaticItem _durumYapayZeka = new();
+    private readonly BarCheckItem _karanlikModu = new();
 
     /// <summary>
     /// Alt durum çubuğu: bugünün tarihi, açık ve geciken görev sayısı, bugünkü alışkanlık ilerlemesi.
@@ -154,6 +186,7 @@ public partial class MainForm : RibbonForm
         cubuk.ItemLinks.Add(_durumTarih);
         cubuk.ItemLinks.Add(_durumGorev, true);
         cubuk.ItemLinks.Add(_durumAliskanlik, true);
+
         _durumYapayZeka.Alignment = BarItemLinkAlignment.Right;
         cubuk.ItemLinks.Add(_durumYapayZeka);
 
@@ -211,6 +244,7 @@ public partial class MainForm : RibbonForm
         _plan.Dispose();
         _rapor.Dispose();
         _hazirlaniyor.Dispose();
+        _ayarlar.Dispose();
         base.OnFormClosed(e);
     }
 

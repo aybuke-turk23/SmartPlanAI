@@ -28,7 +28,53 @@ public static class Gorunum
         WindowsFormsSettings.UseDXDialogs = DefaultBoolean.True;
         WindowsFormsSettings.FindPanelBehavior = FindPanelBehavior.Filter;
 
-        UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
+        UygulaPalet(KayitliKaranlikMi());
+    }
+
+    /// <summary>
+    /// Karanlık mod açık mı. Uygulama başladığında son seçim geri yüklenir.
+    /// </summary>
+    public static bool KaranlikMod { get; private set; }
+
+    /// <summary>
+    /// Kullanıcının seçtiği temayı (karanlık ya da açık) uygular ve bir sonraki açılış için kaydeder.
+    /// </summary>
+    public static void KaranlikModuDegistir(bool karanlik)
+    {
+        UygulaPalet(karanlik);
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(AyarDosyasi)!);
+            File.WriteAllText(AyarDosyasi, karanlik ? "karanlik" : "acik");
+        }
+        catch (Exception)
+        {
+            // Tercih kaydedilemezse tema yine değişmiş olur; bir sonraki açılışta varsayılana döner.
+        }
+    }
+
+    /// <summary>
+    /// WXI temasının koyu ("Darkness") ya da açık ("Default") paleti. Her iki palet de WXI temasına aittir.
+    /// </summary>
+    private static void UygulaPalet(bool karanlik)
+    {
+        KaranlikMod = karanlik;
+        UserLookAndFeel.Default.SetSkinStyle(karanlik ? SkinSvgPalette.WXI.Darkness : SkinSvgPalette.WXI.Default);
+    }
+
+    private static readonly string AyarDosyasi = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SmartPlan", "tema.txt");
+
+    private static bool KayitliKaranlikMi()
+    {
+        try
+        {
+            return File.Exists(AyarDosyasi) && File.ReadAllText(AyarDosyasi).Trim() == "karanlik";
+        }
+        catch (Exception)
+        {
+            return false;
+        }
     }
 
     /// <summary>
