@@ -167,6 +167,10 @@ public partial class MainForm : RibbonForm
 
         _bildirimSimgesi.Icon = SystemIcons.Application;
         _bildirimSimgesi.Text = "SmartPlan AI";
+        _bildirimSimgesi.ContextMenuStrip = _tepsiMenusu;
+        _bildirimSimgesi.DoubleClick += (_, _) => TepsidenGoster();
+        _tepsiMenusu.Items.Add("Aç", null, (_, _) => TepsidenGoster());
+        _tepsiMenusu.Items.Add("Çıkış", null, (_, _) => GercektenKapat());
         _bildirimZamanlayicisi.Tick += (_, _) => BildirimleriKontrolEt();
     }
 
@@ -213,6 +217,8 @@ public partial class MainForm : RibbonForm
     private readonly BarCheckItem _bildirimler = new();
     private readonly BildirimHesaplayici _bildirimHesaplayici = new();
     private readonly NotifyIcon _bildirimSimgesi = new();
+    private readonly ContextMenuStrip _tepsiMenusu = new();
+    private bool _gercektenKapat;
     private readonly System.Windows.Forms.Timer _bildirimZamanlayicisi = new() { Interval = 60_000 };
     private const string BildirimAnahtari = "bildirimler";
 
@@ -293,6 +299,37 @@ public partial class MainForm : RibbonForm
         BildirimleriUygula(_bildirimler.Checked);
     }
 
+    /// <summary>
+    /// Bildirimler açıkken pencere kapatılırsa uygulama tepsiye küçülür; bildirimler çalışmaya devam eder.
+    /// Gerçek çıkış için tepsi menüsündeki "Çıkış" kullanılır.
+    /// </summary>
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        if (e.CloseReason == CloseReason.UserClosing && !_gercektenKapat && _bildirimler.Checked)
+        {
+            e.Cancel = true;
+            Hide();
+            _bildirimSimgesi.ShowBalloonTip(3000, "SmartPlan AI",
+                "Arka planda çalışmaya devam ediyor. Çıkmak için simgeye sağ tıklayın.", ToolTipIcon.Info);
+            return;
+        }
+
+        base.OnFormClosing(e);
+    }
+
+    private void TepsidenGoster()
+    {
+        Show();
+        WindowState = FormWindowState.Normal;
+        Activate();
+    }
+
+    private void GercektenKapat()
+    {
+        _gercektenKapat = true;
+        Close();
+    }
+
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
         _gorevler.Dispose();
@@ -303,6 +340,7 @@ public partial class MainForm : RibbonForm
         _ayarlar.Dispose();
         _bildirimZamanlayicisi.Dispose();
         _bildirimSimgesi.Dispose();
+        _tepsiMenusu.Dispose();
         base.OnFormClosed(e);
     }
 
